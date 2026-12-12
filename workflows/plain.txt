@@ -1,0 +1,7 @@
+Use this existing isolated Git checkout. Work here and leave the resulting
+patch in this checkout. Keep the branch as-is at handoff. The patch is the
+deliverable. No merge, publication, push, or additional user input is needed.
+The task request and checked-out project are the available requirements.
+
+Task request
+

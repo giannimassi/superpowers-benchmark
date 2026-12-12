@@ -1,0 +1,742 @@
+{
+  "schema_version": 1,
+  "longtail-swe": {
+    "dataset_repository": "https://github.com/SWE-rebench/Longtail-SWE",
+    "dataset_commit": "5edc0f694d503c5efc6e47a6559192d74c8c135a",
+    "dataset_file": "data/longtail_tasks.json",
+    "dataset_file_sha256": "a5364a67b43fa1285d4a4e967f6487b53fe2691d17efaa8f21631604c46af11b",
+    "historical_trajectory_dataset": "nebius/Longtail-SWE-trajectories",
+    "historical_trajectory_revision": "dfd6075c56b7841b9c254cc70a57e39c1df0076c",
+    "sampling_seed": 14730,
+    "portable_python": {
+      "release": "CPython 3.12.16, standalone 20261201",
+      "archive_sha256": "9c494efad4224aa6f6ed2e0083ff26abd2a743c6698451fd99758974b453a617"
+    },
+    "tasks": [
+      {
+        "id": "agentjido__jido-153",
+        "repo": "agentjido/jido",
+        "language": "Elixir",
+        "base_commit": "b099b27c7629f5c419ae1fcacb79133f30bd5867",
+        "image": "docker.io/swerebenchv2/agentjido__jido-153@sha256:693de5e7e7b165af8c249daeda38161a285e406df31a0a90b4d6f5c5b96bcc62",
+        "workdir": "/jido",
+        "source_license": "Apache-2.0",
+        "harbor_task_revision": 1,
+        "needs_portable_python": false,
+        "instruction_sha256": "bf0de3ef1802f50d466cb71f6e572dca1f16d9c804306b31818944e01fc88fab",
+        "original_relative_order": [
+          "plain",
+          "settled"
+        ],
+        "historical_passes": 8,
+        "historical_attempts": 9
+      },
+      {
+        "id": "mit-lae__idealgasthermo.jl-11",
+        "repo": "mit-lae/idealgasthermo.jl",
+        "language": "Julia",
+        "base_commit": "3e79dbe92f73eb7ddb9e6c810507258453398dd5",
+        "image": "docker.io/swerebenchv2/mit-lae__idealgasthermo.jl-11@sha256:372cb6d1ff19d3507ed6898a714cfebb48c3d381e1232ce7db1e3a2606a4d0fb",
+        "workdir": "/IdealGasThermo.jl",
+        "source_license": "MIT",
+        "harbor_task_revision": 1,
+        "needs_portable_python": false,
+        "instruction_sha256": "f7edbfc851a16b5059527ab5b1cd9c84395c47671ef8b4583effac0221a00ad3",
+        "original_relative_order": [
+          "settled",
+          "plain"
+        ],
+        "historical_passes": 4,
+        "historical_attempts": 9
+      },
+      {
+        "id": "jeong-sik__masc-1250",
+        "repo": "jeong-sik/masc",
+        "language": "OCaml",
+        "base_commit": "699a20b59d6ca9d4bb562945e1147be13902e57d",
+        "image": "docker.io/swerebenchv2/jeong-sik__masc-1250@sha256:c4e8a9afea8887c9c75d2f73a62b8abfb710b42b922a9428d5c0a5f084371119",
+        "workdir": "/masc",
+        "source_license": "MIT",
+        "harbor_task_revision": 1,
+        "needs_portable_python": false,
+        "instruction_sha256": "99d69698ec2cb73289549197c2a68a9c33a28ea89a75391023f6f205a42541c9",
+        "original_relative_order": [
+          "plain",
+          "settled"
+        ],
+        "historical_passes": 6,
+        "historical_attempts": 9
+      },
+      {
+        "id": "almartin82__njschooldata-278",
+        "repo": "almartin82/njschooldata",
+        "language": "R",
+        "base_commit": "d3779fc88ecf1eb414542c094fd705a6d7650382",
+        "image": "docker.io/swerebenchv2/almartin82__njschooldata-278@sha256:44fd9ed7126c1e975da89d93481dffb4f54cbc50061fc1e0ba2768fdc9606fe7",
+        "workdir": "/njschooldata",
+        "source_license": "MIT",
+        "harbor_task_revision": 1,
+        "needs_portable_python": true,
+        "instruction_sha256": "bbb4aed2d023dd1182087e20d554dc10bd6f979e6aacc2203f37ec12ce147d7c",
+        "original_relative_order": [
+          "plain",
+          "settled"
+        ],
+        "historical_passes": 1,
+        "historical_attempts": 9
+      },
+      {
+        "id": "phranck__tuikit-53",
+        "repo": "phranck/tuikit",
+        "language": "Swift",
+        "base_commit": "9f9aaed5ba332adaa678f07744395b9de812bbf0",
+        "image": "docker.io/swerebenchv2/phranck__tuikit-53@sha256:c342adcd572fa1cb5923c00ebf3dac1fc2a663f94ef97c93b6078b0361725626",
+        "workdir": "/TUIkit",
+        "source_license": "MIT",
+        "harbor_task_revision": 1,
+        "needs_portable_python": false,
+        "instruction_sha256": "8ecf968e891490d9a4bf86f414e38828a7f9196b3f26ac016d5c3845733eb40a",
+        "original_relative_order": [
+          "settled",
+          "plain"
+        ],
+        "historical_passes": 3,
+        "historical_attempts": 9
+      },
+      {
+        "id": "sudo-tee__opencode.nvim-367",
+        "repo": "sudo-tee/opencode.nvim",
+        "language": "Lua",
+        "base_commit": "92ad9bf550f10ac24c0076dd564fa5b424ce4fab",
+        "image": "docker.io/swerebenchv2/sudo-tee__opencode.nvim-367@sha256:2c010000154bfc6b50b3924b22a056fcfa65076b4264c46e5569497392af028e",
+        "workdir": "/opencode.nvim",
+        "source_license": "Apache-2.0",
+        "harbor_task_revision": 1,
+        "needs_portable_python": false,
+        "instruction_sha256": "97a00bc3f252be77b33a65a4db84b154cf36443d9a6161a38bf10d6200d71249",
+        "original_relative_order": [
+          "settled",
+          "plain"
+        ],
+        "historical_passes": 7,
+        "historical_attempts": 9
+      },
+      {
+        "id": "jeong-sik__masc-4997",
+        "repo": "jeong-sik/masc",
+        "language": "OCaml",
+        "base_commit": "864ea80d0ff16129c5e6c96c1455d4cf91d37d72",
+        "image": "docker.io/swerebenchv2/jeong-sik__masc-4997@sha256:f72e66e4ec5f7eb99d382ef55dbc50afbe8a08be95a85683b3e231c55a223605",
+        "workdir": "/masc",
+        "source_license": "MIT",
+        "harbor_task_revision": 1,
+        "needs_portable_python": false,
+        "instruction_sha256": "96f35c69672bd71697a50c0289329dd82b03b8c8d9caf4c26170ab621feef056",
+        "original_relative_order": [
+          "plain",
+          "settled"
+        ],
+        "historical_passes": 8,
+        "historical_attempts": 9
+      },
+      {
+        "id": "kuhumcst__dannet-199",
+        "repo": "kuhumcst/dannet",
+        "language": "Clojure",
+        "base_commit": "ab6a034c67f6b822f2a96c66ff153bbb27ae40a1",
+        "image": "docker.io/swerebenchv2/kuhumcst__dannet-199@sha256:29835b5fffff29020917a4835633fe5d2fda7ce62ff469929333d8435d5419c5",
+        "workdir": "/DanNet",
+        "source_license": "MIT",
+        "harbor_task_revision": 1,
+        "needs_portable_python": false,
+        "instruction_sha256": "e768bc8acaa8e6f5525911f1f2df7a563e138ba0fbfbd5b4f78cd49023b0b94e",
+        "original_relative_order": [
+          "settled",
+          "plain"
+        ],
+        "historical_passes": 3,
+        "historical_attempts": 9
+      },
+      {
+        "id": "tulipaenergy__tulipaenergymodel.jl-1653",
+        "repo": "tulipaenergy/tulipaenergymodel.jl",
+        "language": "Julia",
+        "base_commit": "45c379833f5cf259cc74cf2e0d379d7dbc17e9f2",
+        "image": "docker.io/swerebenchv2/tulipaenergy__tulipaenergymodel.jl-1653@sha256:b615d05d7b165c4776e0b5267290698ad8a93ea3103776672cb5a1a7d8575260",
+        "workdir": "/TulipaEnergyModel.jl",
+        "source_license": "Apache-2.0",
+        "harbor_task_revision": 1,
+        "needs_portable_python": false,
+        "instruction_sha256": "ed98d4e440682cd8866e96e7ab00c84a405f73066aaca420bb8547953f493ed5",
+        "original_relative_order": [
+          "plain",
+          "settled"
+        ],
+        "historical_passes": 7,
+        "historical_attempts": 9
+      },
+      {
+        "id": "coder__claudecode.nvim-290",
+        "repo": "coder/claudecode.nvim",
+        "language": "Lua",
+        "base_commit": "bcb3fe205efe88771e8801d0a99b6fcb0a982bbb",
+        "image": "docker.io/swerebenchv2/coder__claudecode.nvim-290@sha256:e09cd75d494c2568399a3a0acd42121074bf0abbbf5da8e14ee22d29a8c45d04",
+        "workdir": "/claudecode.nvim",
+        "source_license": "MIT",
+        "harbor_task_revision": 1,
+        "needs_portable_python": false,
+        "instruction_sha256": "86a3521b96a247ce5b1bd4d531b13fcffb412119747253a1cf23720405f222f1",
+        "original_relative_order": [
+          "plain",
+          "settled"
+        ],
+        "historical_passes": 8,
+        "historical_attempts": 9
+      },
+      {
+        "id": "tv-labs__lua-285",
+        "repo": "tv-labs/lua",
+        "language": "Elixir",
+        "base_commit": "3a4a0c897ce3a95cf488959a14e123b544eb95cd",
+        "image": "docker.io/swerebenchv2/tv-labs__lua-285@sha256:6274e1fb37226f13a6d02e9ac4ff1d9501fba2a7e8353272ae53a9fd6545e7d0",
+        "workdir": "/lua",
+        "source_license": "Apache-2.0",
+        "harbor_task_revision": 1,
+        "needs_portable_python": false,
+        "instruction_sha256": "6bd6f6ac36e330b7c14bf4e68bbc0533757cdf4d92f86d05eed1d1e3db054568",
+        "original_relative_order": [
+          "settled",
+          "plain"
+        ],
+        "historical_passes": 2,
+        "historical_attempts": 9
+      },
+      {
+        "id": "frank-fs__frank-179",
+        "repo": "frank-fs/frank",
+        "language": "F#",
+        "base_commit": "2468a38ecfd945221e7aee1b3c215eb8e4815f33",
+        "image": "docker.io/swerebenchv2/frank-fs__frank-179@sha256:3b9e5e4d6686bebfaa0cd75d91b8cf8519bb44dd45f6ed29a0ed8470aa2625ce",
+        "workdir": "/frank",
+        "source_license": "MIT",
+        "harbor_task_revision": 1,
+        "needs_portable_python": false,
+        "instruction_sha256": "0a9692d99805144e5cb5481bf836bdb228d28a9ac4f9a11f65149fbfe41d0d1f",
+        "original_relative_order": [
+          "settled",
+          "plain"
+        ],
+        "historical_passes": 4,
+        "historical_attempts": 9
+      },
+      {
+        "id": "scottarbeit__grace-173",
+        "repo": "scottarbeit/grace",
+        "language": "F#",
+        "base_commit": "692c618bf27fa4d0ca1131e0a2b216d677101948",
+        "image": "docker.io/swerebenchv2/scottarbeit__grace-173@sha256:af037c505b9814e8988c7df8b2302b4807f0652210ac5a2c5b512f2bd8d90bc2",
+        "workdir": "/Grace",
+        "source_license": "MIT",
+        "harbor_task_revision": 1,
+        "needs_portable_python": false,
+        "instruction_sha256": "d4b534a6d8048e52919a2aadf8009cbfa6db5b2999fb036e291a8a2480786fc6",
+        "original_relative_order": [
+          "plain",
+          "settled"
+        ],
+        "historical_passes": 1,
+        "historical_attempts": 9
+      },
+      {
+        "id": "brandonchinn178__kdl-hs-20",
+        "repo": "brandonchinn178/kdl-hs",
+        "language": "Haskell",
+        "base_commit": "3a36e38c03db293b075722798595a97613cc2342",
+        "image": "docker.io/swerebenchv2/brandonchinn178__kdl-hs-20@sha256:591974419bbaf18f7d0016e6e98ad85c71c2d35065d00b93381fb411db99f6b3",
+        "workdir": "/kdl-hs",
+        "source_license": "BSD-3-Clause",
+        "harbor_task_revision": 1,
+        "needs_portable_python": false,
+        "instruction_sha256": "f4ee9a67321d835acc94fa04fb8b28024a087f2314633732799285a3ffe04c3f",
+        "original_relative_order": [
+          "settled",
+          "plain"
+        ],
+        "historical_passes": 7,
+        "historical_attempts": 9
+      },
+      {
+        "id": "agentjido__req_llm-887",
+        "repo": "agentjido/req_llm",
+        "language": "Elixir",
+        "base_commit": "5d4fe8c5e0413113b54374ce4c29763c1e7e79e7",
+        "image": "docker.io/swerebenchv2/agentjido__req_llm-887@sha256:d96612bbf13c6574a62d8c65161128ebfdef52e1e15b6a2fc4f67742d84a96fd",
+        "workdir": "/req_llm",
+        "source_license": "Apache-2.0",
+        "harbor_task_revision": 1,
+        "needs_portable_python": false,
+        "instruction_sha256": "174f790e6fce230ae9aafcae28af953aa844b5e41809c0bc001c0effd4625bf9",
+        "original_relative_order": [
+          "plain",
+          "settled"
+        ],
+        "historical_passes": 2,
+        "historical_attempts": 9
+      },
+      {
+        "id": "widgrensit__asobi-259",
+        "repo": "widgrensit/asobi",
+        "language": "Erlang",
+        "base_commit": "b1cf4e97a7e5650c5e68e3b459f1046a8648af86",
+        "image": "docker.io/swerebenchv2/widgrensit__asobi-259@sha256:719ef917483a6e3a9f60c4a3e3d3f222e65dac62fe2cefbc260ae5621d2938d7",
+        "workdir": "/asobi",
+        "source_license": "Apache-2.0",
+        "harbor_task_revision": 1,
+        "needs_portable_python": false,
+        "instruction_sha256": "6fbdf0b7b728fe3b99b677eaae621db2a27723dc429d99243fc9cb1962524dc8",
+        "original_relative_order": [
+          "plain",
+          "settled"
+        ],
+        "historical_passes": 6,
+        "historical_attempts": 9
+      },
+      {
+        "id": "ohdsi__cohortconstructor-696",
+        "repo": "ohdsi/cohortconstructor",
+        "language": "R",
+        "base_commit": "805d34a60915a24d55db94bdc0fb77b2f701d8dd",
+        "image": "docker.io/swerebenchv2/ohdsi__cohortconstructor-696@sha256:55d61423a876103376f2601c89825f2ffdcaed82ea2ea17f2e1307ecfad97c4e",
+        "workdir": "/CohortConstructor",
+        "source_license": "Apache-2.0",
+        "harbor_task_revision": 1,
+        "needs_portable_python": true,
+        "instruction_sha256": "3359a7cc69950b69df0f16f55113847730cd3b9578ba7cedce9a04130cbea860",
+        "original_relative_order": [
+          "settled",
+          "plain"
+        ],
+        "historical_passes": 7,
+        "historical_attempts": 9
+      },
+      {
+        "id": "penelopeysm__flexichains.jl-229",
+        "repo": "penelopeysm/flexichains.jl",
+        "language": "Julia",
+        "base_commit": "3df31976b36f0fcc2a0302a2a3a0f0d5f88285a0",
+        "image": "docker.io/swerebenchv2/penelopeysm__flexichains.jl-229@sha256:2397146044e85fdbcfce303673832b9bd8ca342d7f8ed0125ed00f39df708331",
+        "workdir": "/FlexiChains.jl",
+        "source_license": "MIT",
+        "harbor_task_revision": 1,
+        "needs_portable_python": false,
+        "instruction_sha256": "1eec79e427c8a1affa44f42cd9d3cbce64eb7ec738d93a871232373a3b660448",
+        "original_relative_order": [
+          "settled",
+          "plain"
+        ],
+        "historical_passes": 8,
+        "historical_attempts": 9
+      },
+      {
+        "id": "fsprojects__fsharp.control.taskseq-380",
+        "repo": "fsprojects/fsharp.control.taskseq",
+        "language": "F#",
+        "base_commit": "ec731b39c866431dcddc220869ed5c0a29ce33c9",
+        "image": "docker.io/swerebenchv2/fsprojects__fsharp.control.taskseq-380@sha256:cbbc2eeb41534fb03fad49dc924ae196db9a90cb1c6d0d5cfd68138824914979",
+        "workdir": "/FSharp.Control.TaskSeq",
+        "source_license": "MIT",
+        "harbor_task_revision": 1,
+        "needs_portable_python": false,
+        "instruction_sha256": "038487c724f70ad428588cb72adb4706b3cd8b11fc112c817952f48ea053eb7d",
+        "original_relative_order": [
+          "plain",
+          "settled"
+        ],
+        "historical_passes": 8,
+        "historical_attempts": 9
+      },
+      {
+        "id": "jvoegele__bond-48",
+        "repo": "jvoegele/bond",
+        "language": "Elixir",
+        "base_commit": "838b8a92da104f5a2c933c4f2ed9b28acd8dfbdb",
+        "image": "docker.io/swerebenchv2/jvoegele__bond-48@sha256:a5b35f89f3e4b7b43a9544892a47efc54269d63bc1cab3c4be254884f152faba",
+        "workdir": "/bond",
+        "source_license": "Apache-2.0",
+        "harbor_task_revision": 1,
+        "needs_portable_python": false,
+        "instruction_sha256": "1430d8a443da4c7c70356b55a238a3dee6f564bd7511678a8fc158f1ac9b2fbc",
+        "original_relative_order": [
+          "settled",
+          "plain"
+        ],
+        "historical_passes": 8,
+        "historical_attempts": 9
+      },
+      {
+        "id": "neftedollar__fslangmcp-202",
+        "repo": "neftedollar/fslangmcp",
+        "language": "F#",
+        "base_commit": "7e12f5a6fda068e2ea228d567a5a02aca1b43946",
+        "image": "docker.io/swerebenchv2/neftedollar__fslangmcp-202@sha256:d8a4dde61e69de548e994c24712f03853858d27c0eceb2010a426adda3369edc",
+        "workdir": "/FsLangMCP",
+        "source_license": "MIT",
+        "harbor_task_revision": 1,
+        "needs_portable_python": false,
+        "instruction_sha256": "9bbaef5d4507ea950724756c32acf8f790f231e25a052603f994c373ff2d0599",
+        "original_relative_order": [
+          "plain",
+          "settled"
+        ],
+        "historical_passes": 3,
+        "historical_attempts": 9
+      },
+      {
+        "id": "pharmaverse__admiraldev-548",
+        "repo": "pharmaverse/admiraldev",
+        "language": "R",
+        "base_commit": "9a2c4a8da6dbe41ceb5a89af4c232ce071a670ea",
+        "image": "docker.io/swerebenchv2/pharmaverse__admiraldev-548@sha256:e6c046bb9161f175613738cd6c110bbd2c65ffa0846f696e71e4778f834ee95d",
+        "workdir": "/admiraldev",
+        "source_license": "Apache-2.0",
+        "harbor_task_revision": 1,
+        "needs_portable_python": true,
+        "instruction_sha256": "57a73aad4d2c18cee6cdd233ef918e344d083ae4c31abcf7bd70805f2b54e43d",
+        "original_relative_order": [
+          "plain",
+          "settled"
+        ],
+        "historical_passes": 7,
+        "historical_attempts": 9
+      },
+      {
+        "id": "agentjido__req_llm-543",
+        "repo": "agentjido/req_llm",
+        "language": "Elixir",
+        "base_commit": "fa2791930623be6c50224c713fccf1eb2ddb3fa5",
+        "image": "docker.io/swerebenchv2/agentjido__req_llm-543@sha256:17cac8cc077b973eb3710ce6efed821c0aa55f52a1cf91d149ce988ac2d6f289",
+        "workdir": "/req_llm",
+        "source_license": "Apache-2.0",
+        "harbor_task_revision": 1,
+        "needs_portable_python": false,
+        "instruction_sha256": "2f048d6ee4e4960ec9f1c0986459914ae668bb4d147aa5eee93ec2b3c47fad13",
+        "original_relative_order": [
+          "settled",
+          "plain"
+        ],
+        "historical_passes": 8,
+        "historical_attempts": 9
+      },
+      {
+        "id": "agentjido__req_llm-898",
+        "repo": "agentjido/req_llm",
+        "language": "Elixir",
+        "base_commit": "d1f6c0c9ee01d4ef4d497e20e05773221ec5a6ab",
+        "image": "docker.io/swerebenchv2/agentjido__req_llm-898@sha256:08ccfc33447e5ced13742fe688c62d3c36fad82988ad86b9e74cb129c0e33ef7",
+        "workdir": "/req_llm",
+        "source_license": "Apache-2.0",
+        "harbor_task_revision": 1,
+        "needs_portable_python": false,
+        "instruction_sha256": "113285380bd219bba6beecdf76c96897ee77526a2e9a321a261469c3e8cae678",
+        "original_relative_order": [
+          "settled",
+          "plain"
+        ],
+        "historical_passes": 5,
+        "historical_attempts": 9
+      },
+      {
+        "id": "garrekstemo__transfermatrix.jl-111",
+        "repo": "garrekstemo/transfermatrix.jl",
+        "language": "Julia",
+        "base_commit": "20a6ab71ea0305661f1316e6b3c8442b727e5fc1",
+        "image": "docker.io/swerebenchv2/garrekstemo__transfermatrix.jl-111@sha256:dc93cc4d14611b7ef532430f54f1dd24b31e8da3316710c1b90b00af895602f4",
+        "workdir": "/TransferMatrix.jl",
+        "source_license": "MIT",
+        "harbor_task_revision": 1,
+        "needs_portable_python": false,
+        "instruction_sha256": "eb1351ab7464a591c09de2dee67e934407b7d988c67cca675199bfacdbb6d42d",
+        "original_relative_order": [
+          "plain",
+          "settled"
+        ],
+        "historical_passes": 8,
+        "historical_attempts": 9
+      },
+      {
+        "id": "razzmatazz__csharp-language-server-346",
+        "repo": "razzmatazz/csharp-language-server",
+        "language": "F#",
+        "base_commit": "9dbfe11f518ef1a5768d51f559fbca44e95a9a30",
+        "image": "docker.io/swerebenchv2/razzmatazz__csharp-language-server-346@sha256:fb7c84fd82f16cad7f518b6be2951a895619a69a77abda0fed83dff3d621510b",
+        "workdir": "/csharp-language-server",
+        "source_license": "MIT",
+        "harbor_task_revision": 1,
+        "needs_portable_python": false,
+        "instruction_sha256": "ca476aa7e5349f5f61bf9ca63b75e9eaa91db45c852abe4e11a78f14264e8a2f",
+        "original_relative_order": [
+          "settled",
+          "plain"
+        ],
+        "historical_passes": 7,
+        "historical_attempts": 9
+      },
+      {
+        "id": "tw0po1nt__fshttp.studio-111",
+        "repo": "tw0po1nt/fshttp.studio",
+        "language": "F#",
+        "base_commit": "4f616e5e67d9182efd6226e097cc2aeea6bacea7",
+        "image": "docker.io/swerebenchv2/tw0po1nt__fshttp.studio-111@sha256:70034f375cd59b77c3d6f1199d7aa919208f811ab17cefe7161694e9123bc05a",
+        "workdir": "/FsHttp.Studio",
+        "source_license": "MIT",
+        "harbor_task_revision": 1,
+        "needs_portable_python": false,
+        "instruction_sha256": "42f214329aa94b6257416370c0b33c515a001eb3b277dd0f685728a81955e5e2",
+        "original_relative_order": [
+          "plain",
+          "settled"
+        ],
+        "historical_passes": 1,
+        "historical_attempts": 9
+      },
+      {
+        "id": "scottarbeit__grace-136",
+        "repo": "scottarbeit/grace",
+        "language": "F#",
+        "base_commit": "a1bad42178fd2a09e354a7e0e145d866dde2d009",
+        "image": "docker.io/swerebenchv2/scottarbeit__grace-136@sha256:5b6c16d0f295adeb05019b7a8ce1737c5f6765eca8154680032cfd1df56557cc",
+        "workdir": "/Grace",
+        "source_license": "MIT",
+        "harbor_task_revision": 1,
+        "needs_portable_python": false,
+        "instruction_sha256": "f39c4582d76dd0627336cc75541066494b52867be426910c896b6d624ad11256",
+        "original_relative_order": [
+          "plain",
+          "settled"
+        ],
+        "historical_passes": 5,
+        "historical_attempts": 9
+      },
+      {
+        "id": "ark-ecs__ark.jl-625",
+        "repo": "ark-ecs/ark.jl",
+        "language": "Julia",
+        "base_commit": "c7ab14faddb3460c4e943ec9b4c1da49c9681bbf",
+        "image": "docker.io/swerebenchv2/ark-ecs__ark.jl-625@sha256:b9019b137e65e4149d1bebd4912db3e18df07135d8797201526c3d43e511125d",
+        "workdir": "/Ark.jl",
+        "source_license": "Apache-2.0",
+        "harbor_task_revision": 1,
+        "needs_portable_python": false,
+        "instruction_sha256": "3516daeaa0feeffacc641fbd7640072c2f5d12aebce579d9bd5eff52ce845d2a",
+        "original_relative_order": [
+          "settled",
+          "plain"
+        ],
+        "historical_passes": 7,
+        "historical_attempts": 9
+      },
+      {
+        "id": "scottarbeit__grace-800",
+        "repo": "scottarbeit/grace",
+        "language": "F#",
+        "base_commit": "e6bea21e54842d348bddff2c4b03809b7f553761",
+        "image": "docker.io/swerebenchv2/scottarbeit__grace-800@sha256:4314775d69d7439a290cafbd64449b73a660f55eaf3e560e25fb058a1932e72c",
+        "workdir": "/Grace",
+        "source_license": "MIT",
+        "harbor_task_revision": 1,
+        "needs_portable_python": false,
+        "instruction_sha256": "f0b631908e4096b2864243910746a8ffa96b06d9fb2259b026eeb83993a6e2e7",
+        "original_relative_order": [
+          "settled",
+          "plain"
+        ],
+        "historical_passes": 3,
+        "historical_attempts": 9
+      }
+    ],
+    "additional_swift_test_exclusions": [
+      "Tests/TUIkitTests/FrameDiffWriterTests.swift",
+      "Tests/TUIkitCoreTests/TerminalSurfaceTests.swift"
+    ]
+  },
+  "swe-bench-live": {
+    "sources": {
+      "test": {
+        "dataset": "SWE-bench-Live/SWE-bench-Live",
+        "revision": "babb27e45e072219195db7a744bbf0d3c1a36e56",
+        "config": "default"
+      },
+      "ts": {
+        "dataset": "SWE-bench-Live/MultiLang",
+        "revision": "b0c7fbf2a4b5c67823518c9a249cbdc4d61d67f2",
+        "config": "default"
+      },
+      "go": {
+        "dataset": "SWE-bench-Live/MultiLang",
+        "revision": "b0c7fbf2a4b5c67823518c9a249cbdc4d61d67f2",
+        "config": "default"
+      }
+    },
+    "evaluator_repository": "https://github.com/microsoft/SWE-bench-Live",
+    "evaluator_commit": "f04ca5c17493fea076b3ae0eee7d21916c074bda",
+    "tasks": [
+      {
+        "id": "python-01",
+        "repo": "openai/openai-agents-python",
+        "language": "Python",
+        "base_commit": "5de3b5849ed973fa09b0e78fbe2a65f1b3073035",
+        "image": "starryzhang/sweb.eval.x86_64.openai_1776_openai-agents-python-1619@sha256:8c954e61731487d888b42190e96dbbe4841b86f487e6a985e0010c5ffff39bc1",
+        "instance_id": "openai__openai-agents-python-1619",
+        "split": "test",
+        "row_index": 991,
+        "created_at": "2025-08-29T21:02:29Z",
+        "restore_tracked_base_for_grading": false,
+        "coding_statement_sha256": "209b524d1de46ffb3e003e7a81d194a9405b2e07c4957f73d20ab10c3ba96f25"
+      },
+      {
+        "id": "python-03",
+        "repo": "ipython/ipython",
+        "language": "Python",
+        "base_commit": "ad948680afaefee8cf530052807e2367db3826b3",
+        "image": "starryzhang/sweb.eval.x86_64.ipython_1776_ipython-14966@sha256:fbc4e43c13bc99de7a73bef05b8acefe8e4547d9d2aeb3c3866ef30d117c2d58",
+        "instance_id": "ipython__ipython-14966",
+        "split": "test",
+        "row_index": 985,
+        "created_at": "2025-08-20T12:18:03Z",
+        "restore_tracked_base_for_grading": false,
+        "coding_statement_sha256": "67f99b3307ac8ca720ecc7a7eeaa848b30b80fd649ddbdb26059232f8a34c054"
+      },
+      {
+        "id": "python-04",
+        "repo": "fonttools/fonttools",
+        "language": "Python",
+        "base_commit": "7b50bde2ee3ac6c9e1936ea8c5351ffd84e4606c",
+        "image": "starryzhang/sweb.eval.x86_64.fonttools_1776_fonttools-3907@sha256:e87a73f27a92ac18c5dbd533eef1d2498e0262941d35696ab8f56f35a6c77208",
+        "instance_id": "fonttools__fonttools-3907",
+        "split": "test",
+        "row_index": 981,
+        "created_at": "2025-08-18T10:05:57Z",
+        "restore_tracked_base_for_grading": false,
+        "coding_statement_sha256": "6448ff0a0bea51a941e213e2dff2fb9b9b4a08e6efdb55228a258b8329fe5eda"
+      },
+      {
+        "id": "python-fallback-04",
+        "repo": "python-attrs/attrs",
+        "language": "Python",
+        "base_commit": "6879ffd11d9c382782008a515e78765e46c178d6",
+        "image": "starryzhang/sweb.eval.x86_64.python-attrs_1776_attrs-1448@sha256:da8795781d24fe102a87b89eb877e95f2ade117855d670395198a2e06f22f443",
+        "instance_id": "python-attrs__attrs-1448",
+        "split": "test",
+        "row_index": 914,
+        "created_at": "2025-07-27T12:58:53Z",
+        "restore_tracked_base_for_grading": false,
+        "coding_statement_sha256": "a1097ef646c1790c4f5de22ee8363cf5601bc8048532239d937f939b35d42808"
+      },
+      {
+        "id": "typescript-03",
+        "repo": "kepano/defuddle",
+        "language": "TypeScript",
+        "base_commit": "c1c43d6c78c69ae7c1efd77e0bade99c0aca5b26",
+        "image": "starryzhang/sweb.eval.x86_64.kepano_1776_defuddle-243@sha256:39365bfa215db9b775c2e95af29840e99cb6361de78512a7c859107b846835e4",
+        "instance_id": "kepano__defuddle-243",
+        "split": "ts",
+        "row_index": 90,
+        "created_at": "2026-04-12T01:55:09Z",
+        "restore_tracked_base_for_grading": false,
+        "coding_statement_sha256": "c2c57e20485dd83a7294495f5403fd38223c77926608ec2cb69d88a304dccba0"
+      },
+      {
+        "id": "typescript-fallback-07",
+        "repo": "orval-labs/orval",
+        "language": "TypeScript",
+        "base_commit": "2f17cb73dad19c7d6351485322cbd1380e5b2e24",
+        "image": "starryzhang/sweb.eval.x86_64.orval-labs_1776_orval-2328@sha256:0850b4a932328304c101319585276aaaa872d22b90a46bfa022e008fd9d34e54",
+        "instance_id": "orval-labs__orval-2328",
+        "split": "ts",
+        "row_index": 57,
+        "created_at": "2025-08-22T16:30:45Z",
+        "restore_tracked_base_for_grading": true,
+        "coding_statement_sha256": "b4d6c599adcaf03184256064f9984bc34e8dce24551354b9cc0fe170ae6e5e40"
+      },
+      {
+        "id": "typescript-fallback-12",
+        "repo": "gpbl/react-day-picker",
+        "language": "TypeScript",
+        "base_commit": "9c7b2c6c5190f3cc2ba7bd02207a1cd427a93856",
+        "image": "starryzhang/sweb.eval.x86_64.gpbl_1776_react-day-picker-2816@sha256:627ba40a2ba4805270e407b39126fe6121f42c3abb2ad202ab3e51ad604e6378",
+        "instance_id": "gpbl__react-day-picker-2816",
+        "split": "ts",
+        "row_index": 36,
+        "created_at": "2025-08-05T19:50:07Z",
+        "restore_tracked_base_for_grading": true,
+        "coding_statement_sha256": "00056237483512686242cca32b72e6db9826c8f099109b0b1615fefbef6be644"
+      },
+      {
+        "id": "typescript-fallback-06",
+        "repo": "mui/base-ui",
+        "language": "TypeScript",
+        "base_commit": "1dd9406d9551aad4f355d6e4b6efd73ccecf9f08",
+        "image": "starryzhang/sweb.eval.x86_64.mui_1776_base-ui-2591@sha256:c1445a087f1fbacad6836b20d771951df1c05059d205c97ababef6c04c42ee6e",
+        "instance_id": "mui__base-ui-2591",
+        "split": "ts",
+        "row_index": 55,
+        "created_at": "2025-08-28T09:40:42Z",
+        "restore_tracked_base_for_grading": true,
+        "coding_statement_sha256": "8b03aa11c9550d6d1aef3c294492aea7102bc675e9fbc765fb0df03b8a99860f"
+      },
+      {
+        "id": "go-04",
+        "repo": "chenhg5/cc-connect",
+        "language": "Go",
+        "base_commit": "af18bf8b31875dbb89882eba4978c94c8d9f6dea",
+        "image": "starryzhang/sweb.eval.x86_64.chenhg5_1776_cc-connect-567@sha256:7623fbc73766a6f3f9fe8ab2c83ff0b2bdd8b717d7fca550f0dffa89b35a1667",
+        "instance_id": "chenhg5__cc-connect-567",
+        "split": "go",
+        "row_index": 90,
+        "created_at": "2026-04-11T14:47:17Z",
+        "restore_tracked_base_for_grading": false,
+        "coding_statement_sha256": "036a4bb35ece37773d82cef38775220f3a2c439986a1c4e64b23552599fbfea8"
+      },
+      {
+        "id": "go-fallback-01",
+        "repo": "amir20/dozzle",
+        "language": "Go",
+        "base_commit": "66d9fa4dd1de85693eb183aa809bfcb214d96b71",
+        "image": "starryzhang/sweb.eval.x86_64.amir20_1776_dozzle-4612@sha256:e1ced7c7c18632acfa757f74add3e2a6e33a608411a871d49052b91bc0d6e822",
+        "instance_id": "amir20__dozzle-4612",
+        "split": "go",
+        "row_index": 72,
+        "created_at": "2026-04-11T13:47:16Z",
+        "restore_tracked_base_for_grading": false,
+        "coding_statement_sha256": "c0de17e5179a8d64a2574860669b3fecf16c0900ba2cb596785e9436fcc476ab"
+      },
+      {
+        "id": "go-fallback-06",
+        "repo": "lima-vm/lima",
+        "language": "Go",
+        "base_commit": "fc744fa4a9508d2bc8b8b726c5bf6b95b7531214",
+        "image": "starryzhang/sweb.eval.x86_64.lima-vm_1776_lima-4803@sha256:aaaf19cb831d2be93671621c621fc471eaffc5ba2866f2c3b489d20a3acdaf98",
+        "instance_id": "lima-vm__lima-4803",
+        "split": "go",
+        "row_index": 101,
+        "created_at": "2026-04-06T11:14:59Z",
+        "restore_tracked_base_for_grading": true,
+        "coding_statement_sha256": "8d733c6b6efd66c69d1f1bbfb28e11222731e8e3c8be83ce2dff370e57f65f22"
+      },
+      {
+        "id": "go-fallback-10",
+        "repo": "getgauge/gauge",
+        "language": "Go",
+        "base_commit": "7ed820590da30e22a9a516c727693b80c9e90a18",
+        "image": "starryzhang/sweb.eval.x86_64.getgauge_1776_gauge-2836@sha256:6e0124af67bed5a43e3e44bb249b2f3c4f823cd4f077eed44d21acd0332d1e09",
+        "instance_id": "getgauge__gauge-2836",
+        "split": "go",
+        "row_index": 131,
+        "created_at": "2026-03-30T08:37:16Z",
+        "restore_tracked_base_for_grading": true,
+        "coding_statement_sha256": "f68a304e4a1ce0d0fbab13595f24f24a9123aaf65e6990dc51909e061b62307e"
+      }
+    ],
+    "repolaunch_commit": "c4b623d930f3728e5338664bb634021b98492cbf"
+  }
+}

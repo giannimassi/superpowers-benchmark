@@ -1,0 +1,14 @@
+Use this existing isolated Git checkout. Work here and leave the resulting
+patch in this checkout. Keep the branch as-is at handoff. The patch is the
+deliverable. No merge, publication, push, or additional user input is needed.
+The task request and checked-out project are the available requirements.
+Run the pinned Superpowers workflow from .agents/skills. Start with the
+brainstorming SKILL.md for settled requirements. Follow its design and planning
+handoff and execute the plan inline. Keep the design and implementation plan
+at the workflow's usual repository paths so they can be collected with the
+patch. Dispatch any applicable builder check and the final review using
+{model_name} at high effort. If the required reviewer settings are unavailable,
+record that in the handoff.
+
+Task request
+

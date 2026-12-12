@@ -1,0 +1,74 @@
+diff --git a/skills/brainstorming/SKILL.md b/skills/brainstorming/SKILL.md
+--- a/skills/brainstorming/SKILL.md
++++ b/skills/brainstorming/SKILL.md
+@@ -13,6 +13,27 @@
+ People often haven't finished working out what they want. Good questions
+ help them think it through. When you understand the why, you make the
+ hundred decisions they never mention the way they would have made them.
++
++## Settled Requirements
++
++This checkout uses the settled-requirements workflow. The task request and
++repository supply the requirements. Follow the guidance below subject to
++these differences:
++
++- Always inspect the project, compare approaches, write the design doc, and
++  complete the builder check where it applies. This also applies to a quick
++  or fully specified task. The quick-task and opt-out shortcuts do not apply.
++- Present the grounded understanding and approaches, then choose an approach
++  yourself. Skip interactive questions, invitations for correction, the
++  visual companion offer, spikes that require approval, and waiting for the
++  human partner to choose or approve a design. Keep useful text sketches.
++- Use the task materials to address builder findings. If they cannot settle
++  a choice, choose the interpretation that best fits the request and
++  repository, and record the assumption as your call.
++- The hard gate requires a written design and the applicable builder check.
++  Then invoke superpowers:writing-plans. Treat instructions below about
++  interactive conversation, approval, or opting out of the design as
++  inactive for this workflow.
+ 
+ ## First: What Do You Actually Know?
+ 
+diff --git a/skills/writing-plans/SKILL.md b/skills/writing-plans/SKILL.md
+--- a/skills/writing-plans/SKILL.md
++++ b/skills/writing-plans/SKILL.md
+@@ -56,7 +56,7 @@
+ ```markdown
+ # [Feature Name] Implementation Plan
+ 
+-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
++> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+ 
+ **Goal:** [One sentence describing what this builds]
+ 
+@@ -178,27 +178,6 @@
+ 
+ ## Execution Handoff
+ 
+-After saving and self-reviewing the plan, link it for your human partner
+-to read. If they have already explicitly supplied an execution method, ask
+-them to review the plan and confirm it captures what they want; wait for that
+-review before implementation, then use the preserved method. Otherwise, ask
+-them to review the plan and choose an execution method before implementation.
+-
+-**When no execution method has already been supplied:**
+-
+-**"Plan complete and saved to `docs/superpowers/plans/<filename>.md`. Please review the plan. Which execution approach would you prefer?**
+-
+-- **Subagent-driven** - A fresh subagent implements each task and a fresh reviewer checks it before the next one starts, then a whole-branch review at the end. Most thorough; costs a fresh context per task and per review.
+-- **Native** - I implement every task myself in this session, the way this harness runs work, then one fresh reviewer on the most capable model checks the whole branch. Cheapest and fastest; no independent review until the end. Runs well with a mid-tier session model, since the plan carries the design.
+-
+-**For this plan I recommend <one of the two>, because <one sentence from the plan: how much the tasks depend on each other's interfaces, how many there are, what a shipped mistake would cost>. Does the plan capture what you want, and which approach should we use?"**
+-
+-**When an execution method has already been supplied:**
+-
+-**"Plan complete and saved to `docs/superpowers/plans/<filename>.md`. Please review the plan. Does it capture what you want?"**
+-
+-**If Subagent-driven chosen:**
+-- **REQUIRED SUB-SKILL:** Use superpowers:subagent-driven-development
+-
+-**If Native chosen:**
+-- **REQUIRED SUB-SKILL:** Use superpowers:executing-plans
++After saving and self-reviewing the plan, link it for your human partner.
++The execution method is already set. Invoke superpowers:executing-plans
++and implement the plan in this session.

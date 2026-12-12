@@ -1,0 +1,3 @@
+# SWE-bench-Live coding statements
+
+These 12 files are the exact coding statements used in the experiment. They are adapted from the issue descriptions in the MIT-licensed SWE-bench-Live datasets. The adaptation removed source links, issue identifiers, and discussion while preserving the requested behavior. The task manifest records each statement's SHA-256 digest. [Python dataset](https://huggingface.co/datasets/SWE-bench-Live/SWE-bench-Live/tree/babb27e45e072219195db7a744bbf0d3c1a36e56), [MultiLang dataset](https://huggingface.co/datasets/SWE-bench-Live/MultiLang/tree/b0c7fbf2a4b5c67823518c9a249cbdc4d61d67f2), [MIT license notice](LICENSE)
