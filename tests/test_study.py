@@ -89,7 +89,7 @@ class StudyTest(unittest.TestCase):
             (target / "grade").mkdir(parents=True)
             (target / "grade" / "reward.txt").write_text("1\n")
             (target / "run.json").write_text(json.dumps({"fake_agent": True, "seconds": 1.0, "usage": None}))
-            args = argparse.Namespace(model=["m"], benchmark=["longtail-swe"], runs=runs, output=Path(temp) / "scores.csv")
+            args = argparse.Namespace(model=["m"], benchmark=["longtail-swe"], draw=None, runs=runs, output=Path(temp) / "scores.csv")
             with self.assertRaises(SystemExit):
                 study.collect(args)
 
