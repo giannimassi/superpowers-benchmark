@@ -52,6 +52,18 @@ class StudyTest(unittest.TestCase):
             log.write_text('{"type":"assistant"}\n')
             self.assertIsNone(module.limit(log))
 
+    def test_patch_sections_on_acceptance_files_are_left_out(self):
+        section = lambda path, line: (f"diff --git a/{path} b/{path}\nindex 1..2 100644\n--- a/{path}\n+++ b/{path}\n"
+                                      f"@@ -1 +1 @@\n-old\n+{line}\n")
+        new_file = "diff --git a/tests/new_test.py b/tests/new_test.py\nnew file mode 100644\n--- /dev/null\n+++ b/tests/new_test.py\n@@ -0,0 +1 @@\n+x\n"
+        test_patch = section("tests/test_api.py", "expected") + new_file
+        self.assertEqual(study.touched(test_patch), {"tests/test_api.py", "tests/new_test.py"})
+        candidate = section("src/api.py", "fix") + section("tests/test_api.py", "agent") + new_file + section("docs/a b.md", "note")
+        kept = study.without_paths(candidate, study.touched(test_patch))
+        self.assertEqual(kept, section("src/api.py", "fix") + section("docs/a b.md", "note"))
+        self.assertEqual(study.without_paths(section("tests/test_api.py", "agent"), study.touched(test_patch)), "")
+        self.assertEqual(study.without_paths("", {"x"}), "")
+
     def test_counts(self):
         cases = {
             "ended on its own": ({"timed_out": False, "usage": {"subtype": "success", "is_error": False}}, True),

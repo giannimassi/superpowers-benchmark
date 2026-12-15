@@ -5,6 +5,7 @@ from concurrent.futures import ThreadPoolExecutor
 import csv
 import json
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -98,7 +99,7 @@ def run(args):
 
 
 def grade(args):
-    for cell in cells(args.model, ["longtail-swe"]):
+    for cell in cells(args.model, [suite for suite in args.benchmark if suite == "longtail-swe"]):
         model, suite, task, draw, arm = cell
         target = folder(args.runs, *cell)
         if not (target / "run.json").is_file() or (target / "grade" / "reward.txt").is_file():
@@ -114,6 +115,116 @@ def grade(args):
             command += ["--portable-python", str(args.portable_python)]
         done = subprocess.run(command, capture_output=True, text=True)
         print(f"{'/'.join(cell)} -> {done.stdout.strip() or 'grader error: ' + done.stderr.strip()[-200:]}", flush=True)
+    if "swe-bench-live" in args.benchmark:
+        grade_live(args)
+
+
+def touched(patch):
+    """Paths a patch changes."""
+    names = re.findall(r"^(?:--- a/|\+\+\+ b/)(.+)$", patch, flags=re.MULTILINE)
+    return {name.split("\t", 1)[0] for name in names}
+
+
+def without_paths(patch, paths):
+    """The patch without the file sections that touch one of the paths."""
+    keep = []
+    for section in re.split(r"(?m)^(?=diff --git )", patch):
+        header = re.match(r"diff --git a/(.+?) b/(.+)\n", section)
+        if not (header and (header.group(1) in paths or header.group(2) in paths)):
+            keep.append(section)
+    return "".join(keep)
+
+
+def grade_live(args):
+    """SWE-bench-Live goes through the pinned upstream evaluator, one batch per model and workflow. As in the original
+    study, the agent's changes to the acceptance test files are left out when its patch is applied."""
+    if not args.live_dataset.is_file():
+        print(f"swe-bench-live skipped: no grading records at {args.live_dataset}", flush=True)
+        return
+    rows = {row["instance_id"]: row for row in map(json.loads, args.live_dataset.read_text().splitlines())}
+    for model in args.model:
+        for arm in ("plain", "settled"):
+            batch, predictions = {}, {}
+            for task in TASKS["swe-bench-live"]["tasks"]:
+                target = folder(args.runs, model, "swe-bench-live", task["id"], "original", arm)
+                name = f"{model}/swe-bench-live/{task['id']}/original/{arm}"
+                if not (target / "run.json").is_file() or (target / "grade" / "reward.txt").is_file():
+                    continue
+                candidate = (target / "candidate.patch").read_text(errors="replace")
+                patch = without_paths(candidate, touched(rows[task["instance_id"]]["test_patch"]))
+                if (target / "grade").exists():
+                    shutil.rmtree(target / "grade")
+                (target / "grade").mkdir()
+                (target / "grade" / "graded.patch").write_text(patch)
+                if not patch.strip():
+                    # The evaluator skips empty predictions. The base fails the acceptance tests (checked as a control).
+                    (target / "grade" / "reward.txt").write_text("0\n")
+                    print(f"{name} -> 0 (nothing to apply)", flush=True)
+                    continue
+                batch[task["instance_id"]] = (name, target)
+                predictions[task["instance_id"]] = {"model_patch": patch}
+            if not batch:
+                continue
+            work = args.runs.parent / "live-grade" / model / arm
+            if work.exists():
+                shutil.rmtree(work)
+            work.mkdir(parents=True)
+            (work / "predictions.json").write_text(json.dumps(predictions))
+            done = subprocess.run(
+                [str(args.live_python), "-m", "evaluation.evaluation", "--dataset", str(args.live_dataset.resolve()),
+                 "--patch_dir", str((work / "predictions.json").resolve()), "--platform", "linux",
+                 "--workers", str(args.live_workers), "--output_dir", str((work / "out").resolve()), "--overwrite", "1"],
+                cwd=args.live_evaluator, capture_output=True, text=True)
+            (work / "console.log").write_text(done.stdout + done.stderr)
+            results = json.loads((work / "out" / "results.json").read_text()) if (work / "out" / "results.json").is_file() else {}
+            for instance, (name, target) in batch.items():
+                if instance in results.get("success_ids", ()):
+                    reward = "1"
+                elif instance in results.get("failure_ids", ()):
+                    reward = "0"
+                else:  # left ungraded, so the next grade call tries again
+                    shutil.rmtree(target / "grade")
+                    print(f"{name} -> grader error, see {work / 'console.log'}", flush=True)
+                    continue
+                if (work / "out" / instance).is_dir():
+                    shutil.copytree(work / "out" / instance, target / "grade" / "evaluator")
+                (target / "grade" / "reward.txt").write_text(reward + "\n")
+                print(f"{name} -> {reward}", flush=True)
+
+
+def status(args):
+    """Where the study stands: runs done, graded and solved per model and workflow, list-price usage, weekly limit."""
+    newest = None
+    for model in args.model:
+        for arm in ("plain", "settled"):
+            total = done = graded = solved = 0
+            spent = seconds = 0.0
+            for cell in cells([model], args.benchmark):
+                if cell[4] != arm:
+                    continue
+                total += 1
+                target = folder(args.runs, *cell)
+                if not (target / "run.json").is_file():
+                    continue
+                record = json.loads((target / "run.json").read_text())
+                done += 1
+                spent += (record.get("usage") or {}).get("total_cost_usd") or 0
+                seconds += record["seconds"]
+                stamp = (target / "run.json").stat().st_mtime
+                if record.get("limit") and (newest is None or stamp > newest[0]):
+                    newest = (stamp, record["limit"])
+                reward = target / "grade" / "reward.txt"
+                if reward.is_file():
+                    graded += 1
+                    solved += reward.read_text().strip() == "1"
+            mean = f", {seconds / done / 60:.1f} min and ${spent / done:.2f} per run" if done else ""
+            print(f"{model} {arm}: {done}/{total} run, {solved}/{graded} graded runs solved, ${spent:.2f}{mean}")
+    failed = args.runs.parent / "failed"
+    print(f"attempts set aside as mechanical failures: {len(list(failed.glob('*/attempt-*'))) if failed.is_dir() else 0}")
+    if newest:
+        used = newest[1].get("weekly_utilization")
+        print(f"weekly limit at the newest run: {'unknown' if used is None else format(used, '.0%')} used, "
+              f"paid extra usage {'in use' if newest[1].get('using_overage') else 'not in use'}")
 
 
 def collect(args):
@@ -141,7 +252,7 @@ def collect(args):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("run", "grade", "collect"))
+    parser.add_argument("command", choices=("run", "grade", "collect", "status"))
     parser.add_argument("--model", action="append", required=True, help="Repeat per model, in run order")
     parser.add_argument("--benchmark", action="append", choices=tuple(DRAWS))
     parser.add_argument("--runs", type=Path, default=ROOT / ".local/runs")
@@ -153,7 +264,14 @@ if __name__ == "__main__":
     parser.add_argument("--allow-overage", action="store_true", help="Keep going when the account uses paid extra usage")
     parser.add_argument("--max-usd", type=float, help="Take no more runs once list-price usage of this invocation reaches this")
     parser.add_argument("--portable-python", type=Path)
+    parser.add_argument("--live-dataset", type=Path, default=ROOT / ".local/live/grading.jsonl",
+                        help="SWE-bench-Live grading records made with prepare.py grader-input, one per line")
+    parser.add_argument("--live-evaluator", type=Path, default=ROOT / ".local/live/src",
+                        help="Checkout of the pinned SWE-bench-Live evaluator")
+    parser.add_argument("--live-python", type=Path, default=ROOT / ".local/live/env/bin/python",
+                        help="Python with that evaluator installed")
+    parser.add_argument("--live-workers", type=int, default=1)
     parser.add_argument("--output", type=Path, default=ROOT / "data/claude/scores.csv")
     options = parser.parse_args()
     options.benchmark = options.benchmark or list(DRAWS)
-    {"run": run, "grade": grade, "collect": collect}[options.command](options)
+    {"run": run, "grade": grade, "collect": collect, "status": status}[options.command](options)
