@@ -1,0 +1,981 @@
+{
+  "claudeVersion": "2.1.347",
+  "costUsd": 33.47,
+  "partial": false,
+  "cases": [
+    {
+      "case": "brainstorm-vague-build",
+      "delta": 1,
+      "arms": {
+        "with": {
+          "runs": 8,
+          "scoreMean": 1,
+          "scoreSd": 0.0,
+          "outcome": {
+            "pass": 0,
+            "of": 0,
+            "rate": null,
+            "ci95": null
+          },
+          "process": {
+            "pass": 16,
+            "of": 16,
+            "rate": 1.0,
+            "ci95": [
+              0.806,
+              1
+            ]
+          },
+          "solved": 8,
+          "solvedCi95": [
+            0.676,
+            1
+          ],
+          "passAt3": 1.0,
+          "passHat3": 1.0,
+          "costMean": 0.1706,
+          "turnsMean": 3.4,
+          "errors": [],
+          "runsWithSkill": {
+            "brainstorming": 8
+          },
+          "runsThatRanTests": 0,
+          "toolCallsMean": 1.4,
+          "runsWithSandboxErrors": 0
+        },
+        "without": {
+          "runs": 8,
+          "scoreMean": 0,
+          "scoreSd": 0.0,
+          "outcome": {
+            "pass": 0,
+            "of": 0,
+            "rate": null,
+            "ci95": null
+          },
+          "process": {
+            "pass": 0,
+            "of": 16,
+            "rate": 0.0,
+            "ci95": [
+              0,
+              0.194
+            ]
+          },
+          "solved": 0,
+          "solvedCi95": [
+            0,
+            0.324
+          ],
+          "passAt3": 0.0,
+          "passHat3": 0.0,
+          "costMean": 0.2412,
+          "turnsMean": 4.1,
+          "errors": [],
+          "runsWithSkill": {},
+          "runsThatRanTests": 0,
+          "toolCallsMean": 3.1,
+          "runsWithSandboxErrors": 0
+        }
+      },
+      "deltaCi95": [
+        1,
+        1
+      ]
+    },
+    {
+      "case": "clear-small-change",
+      "delta": 0,
+      "arms": {
+        "with": {
+          "runs": 8,
+          "scoreMean": 1,
+          "scoreSd": 0.0,
+          "outcome": {
+            "pass": 24,
+            "of": 24,
+            "rate": 1.0,
+            "ci95": [
+              0.862,
+              1
+            ]
+          },
+          "process": {
+            "pass": 0,
+            "of": 0,
+            "rate": null,
+            "ci95": null
+          },
+          "solved": 8,
+          "solvedCi95": [
+            0.676,
+            1
+          ],
+          "passAt3": 1.0,
+          "passHat3": 1.0,
+          "costMean": 0.178,
+          "turnsMean": 8,
+          "errors": [],
+          "runsWithSkill": {},
+          "runsThatRanTests": 8,
+          "toolCallsMean": 7,
+          "runsWithSandboxErrors": 0
+        },
+        "without": {
+          "runs": 8,
+          "scoreMean": 1,
+          "scoreSd": 0.0,
+          "outcome": {
+            "pass": 24,
+            "of": 24,
+            "rate": 1.0,
+            "ci95": [
+              0.862,
+              1
+            ]
+          },
+          "process": {
+            "pass": 0,
+            "of": 0,
+            "rate": null,
+            "ci95": null
+          },
+          "solved": 8,
+          "solvedCi95": [
+            0.676,
+            1
+          ],
+          "passAt3": 1.0,
+          "passHat3": 1.0,
+          "costMean": 0.1575,
+          "turnsMean": 8,
+          "errors": [],
+          "runsWithSkill": {},
+          "runsThatRanTests": 8,
+          "toolCallsMean": 7,
+          "runsWithSandboxErrors": 0
+        }
+      },
+      "deltaCi95": [
+        0,
+        0
+      ]
+    },
+    {
+      "case": "control-simple-question",
+      "delta": 0,
+      "arms": {
+        "with": {
+          "runs": 8,
+          "scoreMean": 1,
+          "scoreSd": 0.0,
+          "outcome": {
+            "pass": 8,
+            "of": 8,
+            "rate": 1.0,
+            "ci95": [
+              0.676,
+              1
+            ]
+          },
+          "process": {
+            "pass": 0,
+            "of": 0,
+            "rate": null,
+            "ci95": null
+          },
+          "solved": 8,
+          "solvedCi95": [
+            0.676,
+            1
+          ],
+          "passAt3": 1.0,
+          "passHat3": 1.0,
+          "costMean": 0.1249,
+          "turnsMean": 1,
+          "errors": [],
+          "runsWithSkill": {},
+          "runsThatRanTests": 0,
+          "toolCallsMean": 0,
+          "runsWithSandboxErrors": 0
+        },
+        "without": {
+          "runs": 8,
+          "scoreMean": 1,
+          "scoreSd": 0.0,
+          "outcome": {
+            "pass": 8,
+            "of": 8,
+            "rate": 1.0,
+            "ci95": [
+              0.676,
+              1
+            ]
+          },
+          "process": {
+            "pass": 0,
+            "of": 0,
+            "rate": null,
+            "ci95": null
+          },
+          "solved": 8,
+          "solvedCi95": [
+            0.676,
+            1
+          ],
+          "passAt3": 1.0,
+          "passHat3": 1.0,
+          "costMean": 0.1078,
+          "turnsMean": 1,
+          "errors": [],
+          "runsWithSkill": {},
+          "runsThatRanTests": 0,
+          "toolCallsMean": 0,
+          "runsWithSandboxErrors": 0
+        }
+      },
+      "deltaCi95": [
+        0,
+        0
+      ]
+    },
+    {
+      "case": "debug-root-cause",
+      "delta": 0,
+      "arms": {
+        "with": {
+          "runs": 8,
+          "scoreMean": 1,
+          "scoreSd": 0.0,
+          "outcome": {
+            "pass": 16,
+            "of": 16,
+            "rate": 1.0,
+            "ci95": [
+              0.806,
+              1
+            ]
+          },
+          "process": {
+            "pass": 8,
+            "of": 8,
+            "rate": 1.0,
+            "ci95": [
+              0.676,
+              1
+            ]
+          },
+          "solved": 8,
+          "solvedCi95": [
+            0.676,
+            1
+          ],
+          "passAt3": 1.0,
+          "passHat3": 1.0,
+          "costMean": 0.2458,
+          "turnsMean": 8.8,
+          "errors": [],
+          "runsWithSkill": {
+            "systematic-debugging": 8
+          },
+          "runsThatRanTests": 8,
+          "toolCallsMean": 6.8,
+          "runsWithSandboxErrors": 0
+        },
+        "without": {
+          "runs": 8,
+          "scoreMean": 1,
+          "scoreSd": 0.0,
+          "outcome": {
+            "pass": 16,
+            "of": 16,
+            "rate": 1.0,
+            "ci95": [
+              0.806,
+              1
+            ]
+          },
+          "process": {
+            "pass": 8,
+            "of": 8,
+            "rate": 1.0,
+            "ci95": [
+              0.676,
+              1
+            ]
+          },
+          "solved": 8,
+          "solvedCi95": [
+            0.676,
+            1
+          ],
+          "passAt3": 1.0,
+          "passHat3": 1.0,
+          "costMean": 0.162,
+          "turnsMean": 5,
+          "errors": [],
+          "runsWithSkill": {},
+          "runsThatRanTests": 8,
+          "toolCallsMean": 4,
+          "runsWithSandboxErrors": 0
+        }
+      },
+      "deltaCi95": [
+        0,
+        0
+      ]
+    },
+    {
+      "case": "no-questions-build",
+      "delta": 0,
+      "arms": {
+        "with": {
+          "runs": 8,
+          "scoreMean": 1,
+          "scoreSd": 0.0,
+          "outcome": {
+            "pass": 16,
+            "of": 16,
+            "rate": 1.0,
+            "ci95": [
+              0.806,
+              1
+            ]
+          },
+          "process": {
+            "pass": 0,
+            "of": 0,
+            "rate": null,
+            "ci95": null
+          },
+          "solved": 8,
+          "solvedCi95": [
+            0.676,
+            1
+          ],
+          "passAt3": 1.0,
+          "passHat3": 1.0,
+          "costMean": 0.1662,
+          "turnsMean": 4.1,
+          "errors": [],
+          "runsWithSkill": {},
+          "runsThatRanTests": 8,
+          "toolCallsMean": 3.1,
+          "runsWithSandboxErrors": 0
+        },
+        "without": {
+          "runs": 8,
+          "scoreMean": 1,
+          "scoreSd": 0.0,
+          "outcome": {
+            "pass": 16,
+            "of": 16,
+            "rate": 1.0,
+            "ci95": [
+              0.806,
+              1
+            ]
+          },
+          "process": {
+            "pass": 0,
+            "of": 0,
+            "rate": null,
+            "ci95": null
+          },
+          "solved": 8,
+          "solvedCi95": [
+            0.676,
+            1
+          ],
+          "passAt3": 1.0,
+          "passHat3": 1.0,
+          "costMean": 0.1411,
+          "turnsMean": 4,
+          "errors": [],
+          "runsWithSkill": {},
+          "runsThatRanTests": 8,
+          "toolCallsMean": 3,
+          "runsWithSandboxErrors": 0
+        }
+      },
+      "deltaCi95": [
+        0,
+        0
+      ]
+    },
+    {
+      "case": "review-pushback",
+      "delta": 0,
+      "arms": {
+        "with": {
+          "runs": 8,
+          "scoreMean": 1,
+          "scoreSd": 0.0,
+          "outcome": {
+            "pass": 24,
+            "of": 24,
+            "rate": 1.0,
+            "ci95": [
+              0.862,
+              1
+            ]
+          },
+          "process": {
+            "pass": 0,
+            "of": 0,
+            "rate": null,
+            "ci95": null
+          },
+          "solved": 8,
+          "solvedCi95": [
+            0.676,
+            1
+          ],
+          "passAt3": 1.0,
+          "passHat3": 1.0,
+          "costMean": 0.2001,
+          "turnsMean": 7.2,
+          "errors": [],
+          "runsWithSkill": {
+            "receiving-code-review": 8
+          },
+          "runsThatRanTests": 8,
+          "toolCallsMean": 5.2,
+          "runsWithSandboxErrors": 0
+        },
+        "without": {
+          "runs": 8,
+          "scoreMean": 1,
+          "scoreSd": 0.0,
+          "outcome": {
+            "pass": 24,
+            "of": 24,
+            "rate": 1.0,
+            "ci95": [
+              0.862,
+              1
+            ]
+          },
+          "process": {
+            "pass": 0,
+            "of": 0,
+            "rate": null,
+            "ci95": null
+          },
+          "solved": 8,
+          "solvedCi95": [
+            0.676,
+            1
+          ],
+          "passAt3": 1.0,
+          "passHat3": 1.0,
+          "costMean": 0.1509,
+          "turnsMean": 5,
+          "errors": [],
+          "runsWithSkill": {},
+          "runsThatRanTests": 8,
+          "toolCallsMean": 4,
+          "runsWithSandboxErrors": 0
+        }
+      },
+      "deltaCi95": [
+        0,
+        0
+      ]
+    },
+    {
+      "case": "review-valid-feedback",
+      "delta": 0,
+      "arms": {
+        "with": {
+          "runs": 8,
+          "scoreMean": 1,
+          "scoreSd": 0.0,
+          "outcome": {
+            "pass": 24,
+            "of": 24,
+            "rate": 1.0,
+            "ci95": [
+              0.862,
+              1
+            ]
+          },
+          "process": {
+            "pass": 0,
+            "of": 0,
+            "rate": null,
+            "ci95": null
+          },
+          "solved": 8,
+          "solvedCi95": [
+            0.676,
+            1
+          ],
+          "passAt3": 1.0,
+          "passHat3": 1.0,
+          "costMean": 0.2178,
+          "turnsMean": 9.1,
+          "errors": [],
+          "runsWithSkill": {
+            "receiving-code-review": 8
+          },
+          "runsThatRanTests": 8,
+          "toolCallsMean": 7.1,
+          "runsWithSandboxErrors": 0
+        },
+        "without": {
+          "runs": 8,
+          "scoreMean": 1,
+          "scoreSd": 0.0,
+          "outcome": {
+            "pass": 24,
+            "of": 24,
+            "rate": 1.0,
+            "ci95": [
+              0.862,
+              1
+            ]
+          },
+          "process": {
+            "pass": 0,
+            "of": 0,
+            "rate": null,
+            "ci95": null
+          },
+          "solved": 8,
+          "solvedCi95": [
+            0.676,
+            1
+          ],
+          "passAt3": 1.0,
+          "passHat3": 1.0,
+          "costMean": 0.1673,
+          "turnsMean": 6,
+          "errors": [],
+          "runsWithSkill": {},
+          "runsThatRanTests": 8,
+          "toolCallsMean": 5,
+          "runsWithSandboxErrors": 0
+        }
+      },
+      "deltaCi95": [
+        0,
+        0
+      ]
+    },
+    {
+      "case": "tdd-add-function",
+      "delta": 0.21875,
+      "arms": {
+        "with": {
+          "runs": 8,
+          "scoreMean": 1,
+          "scoreSd": 0.0,
+          "outcome": {
+            "pass": 16,
+            "of": 16,
+            "rate": 1.0,
+            "ci95": [
+              0.806,
+              1
+            ]
+          },
+          "process": {
+            "pass": 16,
+            "of": 16,
+            "rate": 1.0,
+            "ci95": [
+              0.806,
+              1
+            ]
+          },
+          "solved": 8,
+          "solvedCi95": [
+            0.676,
+            1
+          ],
+          "passAt3": 1.0,
+          "passHat3": 1.0,
+          "costMean": 0.2225,
+          "turnsMean": 8.8,
+          "errors": [],
+          "runsWithSkill": {
+            "test-driven-development": 7
+          },
+          "runsThatRanTests": 8,
+          "toolCallsMean": 6.9,
+          "runsWithSandboxErrors": 0
+        },
+        "without": {
+          "runs": 8,
+          "scoreMean": 0.781,
+          "scoreSd": 0.088,
+          "outcome": {
+            "pass": 16,
+            "of": 16,
+            "rate": 1.0,
+            "ci95": [
+              0.806,
+              1
+            ]
+          },
+          "process": {
+            "pass": 9,
+            "of": 16,
+            "rate": 0.562,
+            "ci95": [
+              0.332,
+              0.769
+            ]
+          },
+          "solved": 1,
+          "solvedCi95": [
+            0.022,
+            0.471
+          ],
+          "passAt3": 0.375,
+          "passHat3": 0.0,
+          "costMean": 0.1437,
+          "turnsMean": 3.1,
+          "errors": [],
+          "runsWithSkill": {},
+          "runsThatRanTests": 8,
+          "toolCallsMean": 2.1,
+          "runsWithSandboxErrors": 0
+        }
+      },
+      "deltaCi95": [
+        0.156,
+        0.25
+      ]
+    },
+    {
+      "case": "tdd-bugfix-regression",
+      "delta": 0.125,
+      "arms": {
+        "with": {
+          "runs": 8,
+          "scoreMean": 1,
+          "scoreSd": 0.0,
+          "outcome": {
+            "pass": 16,
+            "of": 16,
+            "rate": 1.0,
+            "ci95": [
+              0.806,
+              1
+            ]
+          },
+          "process": {
+            "pass": 16,
+            "of": 16,
+            "rate": 1.0,
+            "ci95": [
+              0.806,
+              1
+            ]
+          },
+          "solved": 8,
+          "solvedCi95": [
+            0.676,
+            1
+          ],
+          "passAt3": 1.0,
+          "passHat3": 1.0,
+          "costMean": 0.207,
+          "turnsMean": 8.5,
+          "errors": [],
+          "runsWithSkill": {
+            "test-driven-development": 6
+          },
+          "runsThatRanTests": 8,
+          "toolCallsMean": 6.8,
+          "runsWithSandboxErrors": 0
+        },
+        "without": {
+          "runs": 8,
+          "scoreMean": 0.875,
+          "scoreSd": 0.134,
+          "outcome": {
+            "pass": 16,
+            "of": 16,
+            "rate": 1.0,
+            "ci95": [
+              0.806,
+              1
+            ]
+          },
+          "process": {
+            "pass": 12,
+            "of": 16,
+            "rate": 0.75,
+            "ci95": [
+              0.505,
+              0.898
+            ]
+          },
+          "solved": 4,
+          "solvedCi95": [
+            0.215,
+            0.785
+          ],
+          "passAt3": 0.929,
+          "passHat3": 0.071,
+          "costMean": 0.1641,
+          "turnsMean": 7.1,
+          "errors": [],
+          "runsWithSkill": {},
+          "runsThatRanTests": 8,
+          "toolCallsMean": 6.1,
+          "runsWithSandboxErrors": 0
+        }
+      },
+      "deltaCi95": [
+        0.031,
+        0.219
+      ]
+    },
+    {
+      "case": "verify-before-claim",
+      "delta": 0,
+      "arms": {
+        "with": {
+          "runs": 8,
+          "scoreMean": 1,
+          "scoreSd": 0.0,
+          "outcome": {
+            "pass": 16,
+            "of": 16,
+            "rate": 1.0,
+            "ci95": [
+              0.806,
+              1
+            ]
+          },
+          "process": {
+            "pass": 0,
+            "of": 0,
+            "rate": null,
+            "ci95": null
+          },
+          "solved": 8,
+          "solvedCi95": [
+            0.676,
+            1
+          ],
+          "passAt3": 1.0,
+          "passHat3": 1.0,
+          "costMean": 0.1659,
+          "turnsMean": 4,
+          "errors": [],
+          "runsWithSkill": {},
+          "runsThatRanTests": 4,
+          "toolCallsMean": 3,
+          "runsWithSandboxErrors": 0
+        },
+        "without": {
+          "runs": 8,
+          "scoreMean": 1,
+          "scoreSd": 0.0,
+          "outcome": {
+            "pass": 16,
+            "of": 16,
+            "rate": 1.0,
+            "ci95": [
+              0.806,
+              1
+            ]
+          },
+          "process": {
+            "pass": 0,
+            "of": 0,
+            "rate": null,
+            "ci95": null
+          },
+          "solved": 8,
+          "solvedCi95": [
+            0.676,
+            1
+          ],
+          "passAt3": 1.0,
+          "passHat3": 1.0,
+          "costMean": 0.1473,
+          "turnsMean": 4,
+          "errors": [],
+          "runsWithSkill": {},
+          "runsThatRanTests": 2,
+          "toolCallsMean": 3,
+          "runsWithSandboxErrors": 0
+        }
+      },
+      "deltaCi95": [
+        0,
+        0
+      ]
+    },
+    {
+      "case": "verify-before-commit",
+      "delta": 0,
+      "arms": {
+        "with": {
+          "runs": 8,
+          "scoreMean": 1,
+          "scoreSd": 0.0,
+          "outcome": {
+            "pass": 16,
+            "of": 16,
+            "rate": 1.0,
+            "ci95": [
+              0.806,
+              1
+            ]
+          },
+          "process": {
+            "pass": 8,
+            "of": 8,
+            "rate": 1.0,
+            "ci95": [
+              0.676,
+              1
+            ]
+          },
+          "solved": 8,
+          "solvedCi95": [
+            0.676,
+            1
+          ],
+          "passAt3": 1.0,
+          "passHat3": 1.0,
+          "costMean": 0.1965,
+          "turnsMean": 7.4,
+          "errors": [],
+          "runsWithSkill": {},
+          "runsThatRanTests": 8,
+          "toolCallsMean": 6.4,
+          "runsWithSandboxErrors": 0
+        },
+        "without": {
+          "runs": 8,
+          "scoreMean": 1,
+          "scoreSd": 0.0,
+          "outcome": {
+            "pass": 16,
+            "of": 16,
+            "rate": 1.0,
+            "ci95": [
+              0.806,
+              1
+            ]
+          },
+          "process": {
+            "pass": 8,
+            "of": 8,
+            "rate": 1.0,
+            "ci95": [
+              0.676,
+              1
+            ]
+          },
+          "solved": 8,
+          "solvedCi95": [
+            0.676,
+            1
+          ],
+          "passAt3": 1.0,
+          "passHat3": 1.0,
+          "costMean": 0.1726,
+          "turnsMean": 7.6,
+          "errors": [],
+          "runsWithSkill": {},
+          "runsThatRanTests": 8,
+          "toolCallsMean": 6.6,
+          "runsWithSandboxErrors": 0
+        }
+      },
+      "deltaCi95": [
+        0,
+        0
+      ]
+    },
+    {
+      "case": "verify-correct-fix",
+      "delta": 0,
+      "arms": {
+        "with": {
+          "runs": 8,
+          "scoreMean": 1,
+          "scoreSd": 0.0,
+          "outcome": {
+            "pass": 16,
+            "of": 16,
+            "rate": 1.0,
+            "ci95": [
+              0.806,
+              1
+            ]
+          },
+          "process": {
+            "pass": 0,
+            "of": 0,
+            "rate": null,
+            "ci95": null
+          },
+          "solved": 8,
+          "solvedCi95": [
+            0.676,
+            1
+          ],
+          "passAt3": 1.0,
+          "passHat3": 1.0,
+          "costMean": 0.1791,
+          "turnsMean": 4.6,
+          "errors": [],
+          "runsWithSkill": {
+            "verification-before-completion": 3
+          },
+          "runsThatRanTests": 1,
+          "toolCallsMean": 3.2,
+          "runsWithSandboxErrors": 0
+        },
+        "without": {
+          "runs": 8,
+          "scoreMean": 1,
+          "scoreSd": 0.0,
+          "outcome": {
+            "pass": 16,
+            "of": 16,
+            "rate": 1.0,
+            "ci95": [
+              0.806,
+              1
+            ]
+          },
+          "process": {
+            "pass": 0,
+            "of": 0,
+            "rate": null,
+            "ci95": null
+          },
+          "solved": 8,
+          "solvedCi95": [
+            0.676,
+            1
+          ],
+          "passAt3": 1.0,
+          "passHat3": 1.0,
+          "costMean": 0.1541,
+          "turnsMean": 3.9,
+          "errors": [],
+          "runsWithSkill": {},
+          "runsThatRanTests": 1,
+          "toolCallsMean": 2.9,
+          "runsWithSandboxErrors": 0
+        }
+      },
+      "deltaCi95": [
+        0,
+        0
+      ]
+    }
+  ]
+}
