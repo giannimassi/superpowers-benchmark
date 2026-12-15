@@ -39,10 +39,23 @@ def counts(record):
     return record.get("timed_out") or (usage.get("subtype") == "success" and not usage.get("is_error"))
 
 
+def budget_reached(record, spent, args):
+    """Why the queue should take no more runs after this one, or None. Runs already started are left to finish."""
+    limit = record.get("limit") or {}
+    if limit.get("using_overage") and not args.allow_overage:
+        return "the account started using paid extra usage"
+    used = limit.get("weekly_utilization")
+    if used is not None and used >= args.stop_at_utilization:
+        return f"the weekly limit is {used:.0%} used (stop level {args.stop_at_utilization:.0%})"
+    if args.max_usd is not None and spent >= args.max_usd:
+        return f"list-price usage reached ${spent:.2f} (cap ${args.max_usd:.2f})"
+    return None
+
+
 def run(args):
     todo = [cell for cell in cells(args.model, args.benchmark) if not (folder(args.runs, *cell) / "run.json").is_file()]
     print(f"{len(todo)} runs to do", flush=True)
-    failures, stop, lock = [0], threading.Event(), threading.Lock()
+    failures, stop, lock, spent, reason = [0], threading.Event(), threading.Lock(), [0.0], []
 
     def one(cell):
         if stop.is_set():
@@ -58,7 +71,14 @@ def run(args):
         with lock:
             if good:
                 failures[0] = 0
-                print(f"ok    {'/'.join(cell)} {record['seconds']:.0f}s", flush=True)
+                spent[0] += (record.get("usage") or {}).get("total_cost_usd") or 0
+                used = (record.get("limit") or {}).get("weekly_utilization")
+                print(f"ok    {'/'.join(cell)} {record['seconds']:.0f}s  ${spent[0]:.2f} so far"
+                      + (f", week {used:.0%} used" if used is not None else ""), flush=True)
+                why = budget_reached(record, spent[0], args)
+                if why and not stop.is_set():
+                    reason.append(why)
+                    stop.set()
                 return
             failures[0] += 1
             kept = args.runs.parent / "failed" / "-".join(cell)
@@ -67,13 +87,14 @@ def run(args):
             if target.exists():
                 shutil.move(str(target), str(aside))
             print(f"FAIL  {'/'.join(cell)} kept at {aside}: {(done.stderr or '').strip()[-300:]}", flush=True)
-            if failures[0] >= STOP_AFTER_FAILURES:
+            if failures[0] >= STOP_AFTER_FAILURES and not stop.is_set():
+                reason.append(f"{STOP_AFTER_FAILURES} failures in a row. Check the kept folders")
                 stop.set()
 
     with ThreadPoolExecutor(max_workers=args.parallel) as pool:
         list(pool.map(one, todo))
     if stop.is_set():
-        raise SystemExit(f"Stopped after {STOP_AFTER_FAILURES} failures in a row. Check the kept folders, then start again.")
+        raise SystemExit(f"Stopped: {reason[0]}. Start again to go on with the runs that are left.")
 
 
 def grade(args):
@@ -127,6 +148,10 @@ if __name__ == "__main__":
     parser.add_argument("--tasks", type=Path, default=ROOT / ".local/tasks")
     parser.add_argument("--skills", type=Path, default=ROOT / ".local/skills")
     parser.add_argument("--parallel", type=int, default=6)
+    parser.add_argument("--stop-at-utilization", type=float, default=0.9, metavar="FRACTION",
+                        help="Take no more runs once the account's weekly limit is this much used")
+    parser.add_argument("--allow-overage", action="store_true", help="Keep going when the account uses paid extra usage")
+    parser.add_argument("--max-usd", type=float, help="Take no more runs once list-price usage of this invocation reaches this")
     parser.add_argument("--portable-python", type=Path)
     parser.add_argument("--output", type=Path, default=ROOT / "data/claude/scores.csv")
     options = parser.parse_args()

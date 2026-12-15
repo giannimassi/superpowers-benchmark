@@ -20,6 +20,38 @@ class StudyTest(unittest.TestCase):
         self.assertEqual(len(set(cells)), 288)
         self.assertEqual(sum(cell[1] == "swe-bench-live" for cell in cells), 48)
 
+    def test_budget_reached(self):
+        args = argparse.Namespace(stop_at_utilization=0.9, allow_overage=False, max_usd=100.0)
+        allow = argparse.Namespace(stop_at_utilization=0.9, allow_overage=True, max_usd=None)
+        cases = {
+            "room left": ({"limit": {"weekly_utilization": 0.5, "using_overage": False}}, 10.0, args, False),
+            "at the stop level": ({"limit": {"weekly_utilization": 0.9, "using_overage": False}}, 10.0, args, True),
+            "paid extra usage": ({"limit": {"weekly_utilization": 0.2, "using_overage": True}}, 10.0, args, True),
+            "paid extra usage allowed": ({"limit": {"weekly_utilization": 0.2, "using_overage": True}}, 10.0, allow, False),
+            "dollar cap": ({"limit": {"weekly_utilization": 0.2, "using_overage": False}}, 100.0, args, True),
+            "no cap set": ({"limit": {"weekly_utilization": 0.2, "using_overage": False}}, 1e6, allow, False),
+            "no reading": ({"limit": None}, 10.0, args, False),
+        }
+        for name, (record, spent, options, expected) in cases.items():
+            with self.subTest(name):
+                self.assertEqual(study.budget_reached(record, spent, options) is not None, expected)
+
+    def test_limit_is_read_from_the_last_event(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("run_claude", ROOT / "scripts" / "run-claude.py")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        event = lambda used, overage: json.dumps({"type": "rate_limit_event", "rate_limit_info": {
+            "status": "allowed", "resetsAt": 1797897600, "isUsingOverage": overage,
+            "unifiedWindows": {"seven_day": {"utilization": used}}}})
+        with tempfile.TemporaryDirectory() as folder:
+            log = Path(folder) / "claude.jsonl"
+            log.write_text("\n".join([event(0.4, False), '{"type":"assistant"}', event(0.42, True)]) + "\n")
+            self.assertEqual(module.limit(log), {"status": "allowed", "weekly_utilization": 0.42,
+                                                 "resets_at": 1797897600, "using_overage": True})
+            log.write_text('{"type":"assistant"}\n')
+            self.assertIsNone(module.limit(log))
+
     def test_counts(self):
         cases = {
             "ended on its own": ({"timed_out": False, "usage": {"subtype": "success", "is_error": False}}, True),

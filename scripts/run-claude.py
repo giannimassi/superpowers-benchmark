@@ -72,6 +72,20 @@ def usage(log):
             ("subtype", "is_error", "num_turns", "duration_ms", "duration_api_ms", "total_cost_usd", "modelUsage")}
 
 
+def limit(log):
+    """Where the account's weekly usage limit stood at the end of the session, as Claude Code last reported it."""
+    info = None
+    with log.open() as file:
+        for line in file:
+            if line.startswith("{") and '"type":"rate_limit_event"' in line.replace(" ", ""):
+                info = json.loads(line).get("rate_limit_info") or info
+    if info is None:
+        return None
+    week = (info.get("unifiedWindows") or {}).get("seven_day") or {}
+    return {"status": info.get("status"), "weekly_utilization": week.get("utilization"),
+            "resets_at": info.get("resetsAt"), "using_overage": bool(info.get("isUsingOverage"))}
+
+
 def run(args):
     suite, task = args.benchmark, find_task(args.benchmark, args.task)
     if task is None:
@@ -129,6 +143,7 @@ def run(args):
             inside(EXPORT, record["start_commit"], stdout=patch)
         record["patch_bytes"] = (output / "candidate.patch").stat().st_size
         record["usage"] = usage(output / "claude.jsonl")
+        record["limit"] = limit(output / "claude.jsonl")
     finally:
         subprocess.run(["docker", "rm", "--force", name], capture_output=True)
     (output / "run.json").write_text(json.dumps(record, indent=2) + "\n")
