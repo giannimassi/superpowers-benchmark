@@ -16,7 +16,11 @@ NETWORK, PROXY = "spb-agents", "spb-proxy"
 CREDENTIALS = ("CLAUDE_CODE_OAUTH_TOKEN", "ANTHROPIC_API_KEY")
 DEADLINE_SECONDS = 3600
 
-INSTALL = 'curl -fsSL https://downloads.claude.ai/claude-code-releases/bootstrap.sh | bash -s -- "$1" >/dev/null && "$HOME/.local/bin/claude" --version'
+# Some images point XDG_DATA_HOME at a folder of their own. The agent's checkout must not gain the binary.
+INSTALL = ('curl -fsSL https://downloads.claude.ai/claude-code-releases/bootstrap.sh | bash -s -- "$1" >/dev/null && '
+           'bin=$(readlink -f "$HOME/.local/bin/claude") && '
+           'case "$bin" in "$PWD"/*) echo "Claude Code was installed inside the checkout: $bin" >&2; exit 1;; esac && '
+           '"$HOME/.local/bin/claude" --version')
 # A fresh repository from the base tree: no upstream history or remotes for the agent to read.
 SEED = r"""
 set -euo pipefail
