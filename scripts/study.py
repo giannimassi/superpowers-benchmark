@@ -1,5 +1,6 @@
 """Drive the rerun: queue the matched runs, grade Longtail patches, and collect the score table."""
 
+import importlib.util
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 import csv
@@ -43,6 +44,24 @@ def counts(record):
     return record.get("timed_out") or (usage.get("subtype") == "success" and not usage.get("is_error"))
 
 
+def slots(level, args):
+    """How many runs may be in flight at this weekly usage level: none from the stop level on, one from the taper
+    level on, so that runs still in flight cannot carry the account far past the stop level."""
+    if level is not None and level >= args.stop_at_utilization:
+        return 0
+    if level is not None and level >= args.taper_at:
+        return 1
+    return args.parallel
+
+
+def runner():
+    """The single-run script as a module, for the functions that read a session log."""
+    spec = importlib.util.spec_from_file_location("run_claude", SCRIPTS / "run-claude.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
 def budget_reached(record, spent, args):
     """Why the queue should take no more runs after this one, or None. Runs already started are left to finish."""
     limit = record.get("limit") or {}
@@ -60,23 +79,59 @@ def run(args):
     todo = [cell for cell in cells(args.model, args.benchmark, args.draw) if not (folder(args.runs, *cell) / "run.json").is_file()]
     print(f"{len(todo)} runs to do", flush=True)
     failures, stop, lock, spent, reason = [0], threading.Event(), threading.Lock(), [0.0], []
+    level, flying, gate, read_limit = [None], {}, threading.Condition(lock), runner().limit
+
+    def freshest():
+        """The highest weekly level seen so far, in finished runs and in the logs of the runs in flight."""
+        seen = [level[0]] + [(read_limit(log) or {}).get("weekly_utilization") for log in flying.values() if log.is_file()]
+        seen = [value for value in seen if value is not None]
+        return max(seen) if seen else None
 
     def one(cell):
-        if stop.is_set():
-            return
-        model, suite, task, draw, arm = cell
         target = folder(args.runs, *cell)
+        with gate:
+            while not stop.is_set():
+                now = freshest()
+                free = slots(now, args)
+                if free == 0:
+                    reason.append(f"the weekly limit is {now:.0%} used (stop level {args.stop_at_utilization:.0%})")
+                    stop.set()
+                    gate.notify_all()
+                elif len(flying) < free:
+                    break
+                else:
+                    gate.wait(60)
+            if stop.is_set():
+                return
+            flying[cell] = target / "claude.jsonl"
+        try:
+            launch(cell, target)
+        finally:
+            with gate:
+                flying.pop(cell, None)
+                gate.notify_all()
+
+    def launch(cell, target):
+        model, suite, task, draw, arm = cell
         if target.exists():  # left by an interrupted attempt
             shutil.rmtree(target)
         done = subprocess.run([sys.executable, str(SCRIPTS / "run-claude.py"), suite, task, model, arm, "--draw", draw,
-                               "--output", str(args.runs), "--skills", str(args.skills)], capture_output=True, text=True)
+                               "--output", str(args.runs), "--skills", str(args.skills),
+                               *(["--allow-overage"] if args.allow_overage else [])], capture_output=True, text=True)
         record = json.loads((target / "run.json").read_text()) if (target / "run.json").is_file() else None
         good = done.returncode == 0 and record is not None and counts(record)
         with lock:
+            used = ((record or {}).get("limit") or {}).get("weekly_utilization")
+            if used is not None:
+                level[0] = used if level[0] is None else max(level[0], used)
+            if not good and record is not None:  # a voided run still says where the account stands
+                why = budget_reached(record, spent[0], args)
+                if why and not stop.is_set():
+                    reason.append(why)
+                    stop.set()
             if good:
                 failures[0] = 0
                 spent[0] += (record.get("usage") or {}).get("total_cost_usd") or 0
-                used = (record.get("limit") or {}).get("weekly_utilization")
                 print(f"ok    {'/'.join(cell)} {record['seconds']:.0f}s  ${spent[0]:.2f} so far"
                       + (f", week {used:.0%} used" if used is not None else ""), flush=True)
                 why = budget_reached(record, spent[0], args)
@@ -270,6 +325,8 @@ if __name__ == "__main__":
     parser.add_argument("--parallel", type=int, default=6)
     parser.add_argument("--stop-at-utilization", type=float, default=0.9, metavar="FRACTION",
                         help="Take no more runs once the account's weekly limit is this much used")
+    parser.add_argument("--taper-at", type=float, default=0.8,
+                        help="From this share of the weekly limit on, one run at a time")
     parser.add_argument("--allow-overage", action="store_true", help="Keep going when the account uses paid extra usage")
     parser.add_argument("--max-usd", type=float, help="Take no more runs once list-price usage of this invocation reaches this")
     parser.add_argument("--portable-python", type=Path)

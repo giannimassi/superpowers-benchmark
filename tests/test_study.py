@@ -20,6 +20,17 @@ class StudyTest(unittest.TestCase):
         self.assertEqual(len(set(cells)), 288)
         self.assertEqual(sum(cell[1] == "swe-bench-live" for cell in cells), 48)
         once = list(study.cells(["a"], ["swe-bench-live", "longtail-swe"], ["original"]))
+        gate = argparse.Namespace(stop_at_utilization=0.9, taper_at=0.8, parallel=3)
+        self.assertEqual([study.slots(level, gate) for level in (None, 0.5, 0.79, 0.8, 0.89, 0.9, 1.2)], [3, 3, 3, 1, 1, 0, 0])
+        voided = {"limit": {"using_overage": True, "weekly_utilization": 0.4}}
+        self.assertIn("paid extra usage", study.budget_reached(voided, 0.0, argparse.Namespace(
+            stop_at_utilization=0.9, allow_overage=False, max_usd=None)))
+        with tempfile.TemporaryDirectory() as temp:
+            log = Path(temp) / "claude.jsonl"
+            event = {"type": "rate_limit_event", "rate_limit_info": {"status": "allowed", "isUsingOverage": False, "unifiedWindows": {
+                "seven_day": {"utilization": 0.04}, "seven_day_overage_included": {"utilization": 0.05}}}}
+            log.write_text(json.dumps(event, separators=(",", ":")) + "\n" + '{"type":"rate_limit_event","rate_limit_info":{"isUsing')
+            self.assertEqual(study.runner().limit(log)["weekly_utilization"], 0.05)
         self.assertEqual(len(once), 84)
         self.assertEqual({cell[3] for cell in once}, {"original"})
         self.assertEqual(once[0][1], "swe-bench-live")
@@ -80,6 +91,55 @@ class StudyTest(unittest.TestCase):
         for name, (record, expected) in cases.items():
             with self.subTest(name):
                 self.assertEqual(bool(study.counts(record)), expected)
+
+    def queue(self, temp, parallel, level_after):
+        """Run the queue over six cells with the single-run script replaced by a stand-in that records how many
+        runs were in flight at each start and reports the weekly level level_after(number of finished runs)."""
+        import contextlib, io, threading, time
+        from unittest import mock
+        runs, guard, active, starts, finished = Path(temp) / "runs", threading.Lock(), [0], [], [0]
+        six = [("m", "longtail-swe", f"t{n}", "original", "plain") for n in range(6)]
+
+        def stand_in(command, **_):
+            suite, task, model, arm = command[2:6]
+            target = study.folder(Path(command[command.index("--output") + 1]), model, suite, task, "original", arm)
+            with guard:
+                active[0] += 1
+                starts.append(active[0])
+            time.sleep(0.05)
+            with guard:
+                active[0] -= 1
+                finished[0] += 1
+                level = level_after(finished[0])
+            target.mkdir(parents=True)
+            (target / "run.json").write_text(json.dumps({"seconds": 1, "timed_out": False, "usage": {
+                "subtype": "success", "is_error": False, "total_cost_usd": 1.0},
+                "limit": {"weekly_utilization": level, "using_overage": False}}))
+            return argparse.Namespace(returncode=0, stderr="")
+
+        args = argparse.Namespace(model=["m"], benchmark=["longtail-swe"], draw=None, runs=runs, skills=Path(temp),
+                                  parallel=parallel, stop_at_utilization=0.9, taper_at=0.8, allow_overage=False, max_usd=None)
+        stopped = None
+        with mock.patch.object(study, "cells", lambda *_: iter(six)), mock.patch.object(study.subprocess, "run", stand_in), \
+                contextlib.redirect_stdout(io.StringIO()):
+            try:
+                study.run(args)
+            except SystemExit as stop:
+                stopped = str(stop)
+        return starts, len(list(runs.rglob("run.json"))), stopped
+
+    def test_queue_goes_to_one_run_at_a_time_near_the_limit_and_stops_at_it(self):
+        with tempfile.TemporaryDirectory() as temp:
+            starts, done, stopped = self.queue(temp, 3, lambda finished: 0.1)
+            self.assertEqual((done, stopped, max(starts)), (6, None, 3))
+        with tempfile.TemporaryDirectory() as temp:
+            starts, done, stopped = self.queue(temp, 3, lambda finished: 0.85)
+            self.assertEqual((done, stopped), (6, None))
+            self.assertEqual(starts[3:], [1, 1, 1])
+        with tempfile.TemporaryDirectory() as temp:
+            starts, done, stopped = self.queue(temp, 1, lambda finished: (0.3, 0.6, 0.92, 0.95, 0.97, 0.99)[finished - 1])
+            self.assertEqual(done, 3)
+            self.assertIn("weekly limit is 92% used (stop level 90%)", stopped)
 
     def test_collect_refuses_runs_made_without_a_model(self):
         with tempfile.TemporaryDirectory() as temp:

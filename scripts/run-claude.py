@@ -78,16 +78,22 @@ def usage(log):
 
 
 def limit(log):
-    """Where the account's weekly usage limit stood at the end of the session, as Claude Code last reported it."""
+    """Where the account's weekly usage limit stood when Claude Code last reported it. The log may still be growing.
+    Claude Code reports two weekly readings that can differ by a point; the higher one is kept."""
     info = None
-    with log.open() as file:
+    with log.open(errors="replace") as file:
         for line in file:
             if line.startswith("{") and '"type":"rate_limit_event"' in line.replace(" ", ""):
-                info = json.loads(line).get("rate_limit_info") or info
+                try:
+                    info = json.loads(line).get("rate_limit_info") or info
+                except ValueError:  # a line that is still being written
+                    continue
     if info is None:
         return None
-    week = (info.get("unifiedWindows") or {}).get("seven_day") or {}
-    return {"status": info.get("status"), "weekly_utilization": week.get("utilization"),
+    windows = info.get("unifiedWindows") or {}
+    readings = [(windows.get(name) or {}).get("utilization") for name in ("seven_day", "seven_day_overage_included")]
+    readings = [value for value in readings if value is not None]
+    return {"status": info.get("status"), "weekly_utilization": max(readings) if readings else None,
             "resets_at": info.get("resetsAt"), "using_overage": bool(info.get("isUsingOverage"))}
 
 
@@ -143,12 +149,25 @@ def run(args):
         started = time.monotonic()
         with (output / "prompt.txt").open("rb") as prompt, (output / "claude.jsonl").open("wb") as log, \
                 (output / "claude.stderr.log").open("wb") as errors:
-            code = subprocess.run(["docker", "exec", "--workdir", workdir, *flags, name, "bash", "-c", agent, "run", *params],
-                                  stdin=prompt, stdout=log, stderr=errors).returncode
+            session = subprocess.Popen(["docker", "exec", "--workdir", workdir, *flags, name, "bash", "-c", agent, "run", *params],
+                                       stdin=prompt, stdout=log, stderr=errors)
+            while True:
+                try:
+                    code = session.wait(timeout=args.watch_seconds)
+                    break
+                except subprocess.TimeoutExpired:
+                    seen = limit(output / "claude.jsonl")
+                    if seen and seen["using_overage"] and not args.allow_overage:
+                        # Paid extra usage is real money: end the session now and void the run.
+                        record["stopped"] = "the account started using paid extra usage"
+                        subprocess.run(["docker", "kill", name], capture_output=True)
+                        code = session.wait()
+                        break
         record.update(seconds=round(time.monotonic() - started, 3), exit_code=code, timed_out=code == 124)
-        with (output / "candidate.patch").open("wb") as patch:
-            inside(EXPORT, record["start_commit"], stdout=patch)
-        record["patch_bytes"] = (output / "candidate.patch").stat().st_size
+        if "stopped" not in record:
+            with (output / "candidate.patch").open("wb") as patch:
+                inside(EXPORT, record["start_commit"], stdout=patch)
+            record["patch_bytes"] = (output / "candidate.patch").stat().st_size
         record["usage"] = usage(output / "claude.jsonl")
         record["limit"] = limit(output / "claude.jsonl")
     finally:
@@ -169,6 +188,8 @@ if __name__ == "__main__":
     parser.add_argument("--statements", type=Path, default=ROOT / ".local/tasks", help="Folder with <task>/statement.md")
     parser.add_argument("--skills", type=Path, default=ROOT / ".local/skills", help="Built settled skill tree")
     parser.add_argument("--output", type=Path, default=ROOT / ".local/runs")
+    parser.add_argument("--allow-overage", action="store_true", help="Let the session go on into paid extra usage")
+    parser.add_argument("--watch-seconds", type=float, default=20, help="How often the running session's log is checked")
     parser.add_argument("--memory", default="8g")
     parser.add_argument("--cpus", default="2")
     parser.add_argument("--fake-agent", metavar="SHELL", help="Run this shell command in place of Claude Code. "
