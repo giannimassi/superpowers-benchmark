@@ -143,7 +143,7 @@ if __name__ == "__main__":
     parser.add_argument("arm", choices=("plain", "settled"))
     parser.add_argument("--draw", default="original")
     parser.add_argument("--effort", default="high")
-    parser.add_argument("--claude-version", default="2.1.346", help="Claude Code release installed in the container")
+    parser.add_argument("--claude-version", default="2.1.347", help="Claude Code release installed in the container")
     parser.add_argument("--statements", type=Path, default=ROOT / ".local/tasks", help="Folder with <task>/statement.md")
     parser.add_argument("--skills", type=Path, default=ROOT / ".local/skills", help="Built settled skill tree")
     parser.add_argument("--output", type=Path, default=ROOT / ".local/runs")

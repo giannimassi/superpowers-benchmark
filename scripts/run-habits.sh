@@ -12,7 +12,7 @@ set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
 suite="$root/.local/habits/superpowers-evals"
 model="$1"; shift
-version="${CLAUDE_CODE_VERSION:-2.1.346}"
+version="${CLAUDE_CODE_VERSION:-2.1.347}"
 judge="${JUDGE_MODEL:-claude-sonnet-5-5}"  # the judge the suite's published run used
 credential=CLAUDE_CODE_OAUTH_TOKEN
 [ -n "${ANTHROPIC_API_KEY:-}" ] && credential=ANTHROPIC_API_KEY
