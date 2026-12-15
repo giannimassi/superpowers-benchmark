@@ -1,10 +1,12 @@
 """Run one task with Claude Code in a disposable container and export the patch for separate grading."""
 
 import argparse
+import fcntl
 import json
 import os
 from pathlib import Path
 import subprocess
+import tempfile
 import time
 import uuid
 
@@ -43,15 +45,18 @@ def docker(*args, **kwargs):
 
 def network_up():
     """Agents get an internal network whose only way out is a proxy that forwards to the model API."""
-    if subprocess.run(["docker", "network", "inspect", NETWORK], capture_output=True).returncode:
-        docker("network", "create", "--internal", NETWORK, stdout=subprocess.DEVNULL)
-    state = subprocess.run(["docker", "inspect", "--format", "{{.State.Running}}", PROXY], capture_output=True, text=True)
-    if state.stdout.strip() != "true":
-        subprocess.run(["docker", "rm", "--force", PROXY], capture_output=True)
-        docker("build", "--quiet", "--tag", PROXY, str(ROOT / "runner/proxy"), stdout=subprocess.DEVNULL)
-        docker("run", "--detach", "--name", PROXY, "--restart", "unless-stopped", "--network", "bridge", PROXY,
-               stdout=subprocess.DEVNULL)
-        docker("network", "connect", NETWORK, PROXY)
+    # Runs that start at the same moment share this setup: one creates it, the others wait and find it there.
+    with (Path(tempfile.gettempdir()) / "spb-network.lock").open("w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        if subprocess.run(["docker", "network", "inspect", NETWORK], capture_output=True).returncode:
+            docker("network", "create", "--internal", NETWORK, stdout=subprocess.DEVNULL)
+        state = subprocess.run(["docker", "inspect", "--format", "{{.State.Running}}", PROXY], capture_output=True, text=True)
+        if state.stdout.strip() != "true":
+            subprocess.run(["docker", "rm", "--force", PROXY], capture_output=True)
+            docker("build", "--quiet", "--tag", PROXY, str(ROOT / "runner/proxy"), stdout=subprocess.DEVNULL)
+            docker("run", "--detach", "--name", PROXY, "--restart", "unless-stopped", "--network", "bridge", PROXY,
+                   stdout=subprocess.DEVNULL)
+            docker("network", "connect", NETWORK, PROXY)
 
 
 def render_prompt(arm, model, statement):
