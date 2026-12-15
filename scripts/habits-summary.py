@@ -13,13 +13,18 @@ import statistics
 import sys
 
 FIELDS = ("label", "case", "arm", "runs", "score", "outcome_rate", "process_rate", "solved_rate",
-          "cost_usd", "turns", "runs_with_skill", "runs_that_ran_tests", "errors", "delta", "delta_lo", "delta_hi")
+          "cost_usd", "turns", "seconds", "runs_with_skill", "runs_that_ran_tests", "errors", "delta", "delta_lo", "delta_hi")
 
 
 def load(paths):
+    """Cases keyed by name, each arm also carrying the mean wall-clock seconds from the raw result beside the summary."""
     cases = {}
     for path in paths:
+        raw = {case["name"]: case["arms"] for case in
+               json.loads(Path(path).with_name("aggregate-result.json").read_text())["cases"]}
         for case in json.loads(Path(path).read_text())["cases"]:
+            for arm, summary in case["arms"].items():
+                summary["secondsMean"] = statistics.fmean(run["durationSeconds"] for run in raw[case["case"]][arm])
             cases[case["case"]] = case
     return cases
 
@@ -38,7 +43,7 @@ def rows(label, cases):
                 "label": label, "case": name, "arm": arm, "runs": a["runs"], "score": a["scoreMean"],
                 "outcome_rate": rate(a.get("outcome")), "process_rate": rate(a.get("process")),
                 "solved_rate": a["solved"] / a["runs"] if a["runs"] else None,
-                "cost_usd": a["costMean"], "turns": a["turnsMean"],
+                "cost_usd": a["costMean"], "turns": a["turnsMean"], "seconds": round(a["secondsMean"], 1),
                 "runs_with_skill": max(a["runsWithSkill"].values(), default=0),
                 "runs_that_ran_tests": a["runsThatRanTests"], "errors": len(a["errors"]),
                 "delta": case["delta"], "delta_lo": low, "delta_hi": high,
@@ -50,6 +55,7 @@ def totals(cases):
     arm = lambda name, key: [case["arms"][name][key] for case in cases.values()]
     with_cost, without_cost = arm("with", "costMean"), arm("without", "costMean")
     with_turns, without_turns = arm("with", "turnsMean"), arm("without", "turnsMean")
+    with_seconds, without_seconds = arm("with", "secondsMean"), arm("without", "secondsMean")
     deltas = [case["delta"] for case in cases.values()]
 
     def kind(key, name):  # mean pass rate over the cases that have graders of this kind
@@ -71,6 +77,9 @@ def totals(cases):
         "cost_ratio_of_sums": sum(with_cost) / sum(without_cost),
         "cost_ratio_mean_per_case": statistics.fmean(w / o for w, o in zip(with_cost, without_cost)),
         "turns_ratio_of_sums": sum(with_turns) / sum(without_turns),
+        "seconds_ratio_of_sums": sum(with_seconds) / sum(without_seconds),
+        "seconds_per_run_with": statistics.fmean(with_seconds),
+        "seconds_per_run_without": statistics.fmean(without_seconds),
         "cost_usd_per_run_with": statistics.fmean(with_cost),
         "cost_usd_per_run_without": statistics.fmean(without_cost),
     }
