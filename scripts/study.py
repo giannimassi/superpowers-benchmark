@@ -142,6 +142,10 @@ def grade_live(args):
         print(f"swe-bench-live skipped: no grading records at {args.live_dataset}", flush=True)
         return
     rows = {row["instance_id"]: row for row in map(json.loads, args.live_dataset.read_text().splitlines())}
+    # The evaluator prunes untagged images after every instance, and an image pulled by digest has no tag.
+    for suite in DRAWS:
+        for task in TASKS[suite]["tasks"]:
+            subprocess.run(["docker", "tag", task["image"], f"spb-task:{task['id']}"], capture_output=True)
     for model in args.model:
         for arm in ("plain", "settled"):
             batch, predictions = {}, {}

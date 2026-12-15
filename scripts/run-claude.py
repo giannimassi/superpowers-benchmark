@@ -116,6 +116,8 @@ def run(args):
     docker("run", "--detach", "--name", name, "--platform=linux/amd64", "--network", "bridge",
            f"--memory={args.memory}", f"--cpus={args.cpus}", "--entrypoint", "/bin/bash", task["image"],
            "-c", "sleep infinity", stdout=subprocess.DEVNULL)
+    # An image pulled by digest has no tag, and the SWE-bench-Live evaluator prunes untagged images. Keep this one.
+    subprocess.run(["docker", "tag", task["image"], f"spb-task:{task['id']}"], capture_output=True)
     try:
         if args.fake_agent is None:
             installed = inside(INSTALL, args.claude_version, capture_output=True, text=True)
