@@ -19,11 +19,14 @@ COLUMNS = ("benchmark", "task_id", "model", "draw", "workflow", "solved", "secon
 STOP_AFTER_FAILURES = 3
 
 
-def cells(models, benchmarks):
-    """Every run of the study, both workflows of an issue next to each other in the order the original used."""
+def cells(models, benchmarks, draws=None):
+    """Every run of the study, both workflows of an issue next to each other in the order the original used.
+    With draws given, only those passes over the issues (the original ran the Longtail issues twice)."""
     for model in models:
         for suite in benchmarks:
             for draw in DRAWS[suite]:
+                if draws and draw not in draws:
+                    continue
                 for task in TASKS[suite]["tasks"]:
                     for arm in task.get("original_relative_order", ("plain", "settled")):
                         yield model, suite, task["id"], draw, arm
@@ -54,7 +57,7 @@ def budget_reached(record, spent, args):
 
 
 def run(args):
-    todo = [cell for cell in cells(args.model, args.benchmark) if not (folder(args.runs, *cell) / "run.json").is_file()]
+    todo = [cell for cell in cells(args.model, args.benchmark, args.draw) if not (folder(args.runs, *cell) / "run.json").is_file()]
     print(f"{len(todo)} runs to do", flush=True)
     failures, stop, lock, spent, reason = [0], threading.Event(), threading.Lock(), [0.0], []
 
@@ -99,7 +102,7 @@ def run(args):
 
 
 def grade(args):
-    for cell in cells(args.model, [suite for suite in args.benchmark if suite == "longtail-swe"]):
+    for cell in cells(args.model, [suite for suite in args.benchmark if suite == "longtail-swe"], args.draw):
         model, suite, task, draw, arm = cell
         target = folder(args.runs, *cell)
         if not (target / "run.json").is_file() or (target / "grade" / "reward.txt").is_file():
@@ -203,7 +206,7 @@ def status(args):
         for arm in ("plain", "settled"):
             total = done = graded = solved = 0
             spent = seconds = 0.0
-            for cell in cells([model], args.benchmark):
+            for cell in cells([model], args.benchmark, args.draw):
                 if cell[4] != arm:
                     continue
                 total += 1
@@ -233,7 +236,7 @@ def status(args):
 
 def collect(args):
     rows, missing = [], 0
-    for cell in cells(args.model, args.benchmark):
+    for cell in cells(args.model, args.benchmark, args.draw):
         target = folder(args.runs, *cell)
         reward = target / "grade" / "reward.txt"
         if not reward.is_file():
@@ -258,7 +261,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("command", choices=("run", "grade", "collect", "status"))
     parser.add_argument("--model", action="append", required=True, help="Repeat per model, in run order")
-    parser.add_argument("--benchmark", action="append", choices=tuple(DRAWS))
+    parser.add_argument("--benchmark", action="append", choices=tuple(DRAWS), help="Repeat per benchmark, in run order")
+    parser.add_argument("--draw", action="append", choices=("original", "repeat"),
+                        help="Only these passes over the issues; default is the original design")
     parser.add_argument("--runs", type=Path, default=ROOT / ".local/runs")
     parser.add_argument("--tasks", type=Path, default=ROOT / ".local/tasks")
     parser.add_argument("--skills", type=Path, default=ROOT / ".local/skills")

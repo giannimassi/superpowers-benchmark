@@ -19,6 +19,11 @@ class StudyTest(unittest.TestCase):
         self.assertEqual(len(cells), 288)
         self.assertEqual(len(set(cells)), 288)
         self.assertEqual(sum(cell[1] == "swe-bench-live" for cell in cells), 48)
+        once = list(study.cells(["a"], ["swe-bench-live", "longtail-swe"], ["original"]))
+        self.assertEqual(len(once), 84)
+        self.assertEqual({cell[3] for cell in once}, {"original"})
+        self.assertEqual(once[0][1], "swe-bench-live")
+        self.assertEqual({(cell[2], cell[4]) for cell in once[:2]}, {(once[0][2], "plain"), (once[0][2], "settled")})
 
     def test_budget_reached(self):
         args = argparse.Namespace(stop_at_utilization=0.9, allow_overage=False, max_usd=100.0)
