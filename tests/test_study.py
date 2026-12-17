@@ -102,6 +102,7 @@ class StudyTest(unittest.TestCase):
 
         def stand_in(command, **_):
             suite, task, model, arm = command[2:6]
+            self.assertEqual(command[command.index("--deadline-minutes") + 1], "120")
             target = study.folder(Path(command[command.index("--output") + 1]), model, suite, task, "original", arm)
             with guard:
                 active[0] += 1
@@ -118,7 +119,8 @@ class StudyTest(unittest.TestCase):
             return argparse.Namespace(returncode=0, stderr="")
 
         args = argparse.Namespace(model=["m"], benchmark=["longtail-swe"], draw=None, runs=runs, skills=Path(temp),
-                                  parallel=parallel, stop_at_utilization=0.9, taper_at=0.8, allow_overage=False, max_usd=None)
+                                  parallel=parallel, stop_at_utilization=0.9, taper_at=0.8, allow_overage=False, max_usd=None,
+                                  deadline_minutes=120)
         stopped = None
         with mock.patch.object(study, "cells", lambda *_: iter(six)), mock.patch.object(study.subprocess, "run", stand_in), \
                 contextlib.redirect_stdout(io.StringIO()):

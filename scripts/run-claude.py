@@ -16,7 +16,6 @@ MODELS = json.loads((ROOT / "data/claude/models.json").read_text())
 DRAWS = {"longtail-swe": ("original", "repeat"), "swe-bench-live": ("original",)}
 NETWORK, PROXY = "spb-agents", "spb-proxy"
 CREDENTIALS = ("CLAUDE_CODE_OAUTH_TOKEN", "ANTHROPIC_API_KEY")
-DEADLINE_SECONDS = 3600
 
 # Some images point XDG_DATA_HOME at a folder of their own. The agent's checkout must not gain the binary.
 INSTALL = ('curl -fsSL https://downloads.claude.ai/claude-code-releases/bootstrap.sh | bash -s -- "$1" >/dev/null && '
@@ -113,7 +112,8 @@ def run(args):
     workdir = task.get("workdir", "/testbed")
     name = f"spb-{uuid.uuid4().hex[:12]}"
     record = {"benchmark": suite, "task_id": task["id"], "model": args.model, "draw": args.draw, "workflow": args.arm,
-              "claude_code_version": args.claude_version, "effort": args.effort, "fake_agent": args.fake_agent is not None}
+              "claude_code_version": args.claude_version, "effort": args.effort, "fake_agent": args.fake_agent is not None,
+              "deadline_seconds": round(args.deadline_minutes * 60)}
 
     def inside(script, *params, **kwargs):
         return docker("exec", "--workdir", workdir, *kwargs.pop("flags", ()), name, "bash", "-c", script, "run", *params, **kwargs)
@@ -143,7 +143,7 @@ def run(args):
             agent = ('timeout --signal=INT "$1" "$HOME/.local/bin/claude" --print --model "$2" --effort "$3" '
                      "--dangerously-skip-permissions --disallowedTools WebSearch,WebFetch "
                      "--output-format stream-json --verbose")
-            params = (str(DEADLINE_SECONDS), args.model, args.effort)
+            params = (str(record["deadline_seconds"]), args.model, args.effort)
         else:
             flags, agent, params = ["--interactive"], args.fake_agent, ()
         started = time.monotonic()
@@ -189,6 +189,8 @@ if __name__ == "__main__":
     parser.add_argument("--skills", type=Path, default=ROOT / ".local/skills", help="Built settled skill tree")
     parser.add_argument("--output", type=Path, default=ROOT / ".local/runs")
     parser.add_argument("--allow-overage", action="store_true", help="Let the session go on into paid extra usage")
+    parser.add_argument("--deadline-minutes", type=float, default=60,
+                        help="The session is stopped after this long and what it changed until then is graded")
     parser.add_argument("--watch-seconds", type=float, default=20, help="How often the running session's log is checked")
     parser.add_argument("--memory", default="8g")
     parser.add_argument("--cpus", default="2")

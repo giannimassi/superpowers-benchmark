@@ -117,6 +117,7 @@ def run(args):
             shutil.rmtree(target)
         done = subprocess.run([sys.executable, str(SCRIPTS / "run-claude.py"), suite, task, model, arm, "--draw", draw,
                                "--output", str(args.runs), "--skills", str(args.skills),
+                               "--deadline-minutes", f"{args.deadline_minutes:g}",
                                *(["--allow-overage"] if args.allow_overage else [])], capture_output=True, text=True)
         record = json.loads((target / "run.json").read_text()) if (target / "run.json").is_file() else None
         good = done.returncode == 0 and record is not None and counts(record)
@@ -328,6 +329,7 @@ if __name__ == "__main__":
     parser.add_argument("--taper-at", type=float, default=0.8,
                         help="From this share of the weekly limit on, one run at a time")
     parser.add_argument("--allow-overage", action="store_true", help="Keep going when the account uses paid extra usage")
+    parser.add_argument("--deadline-minutes", type=float, default=60, help="Time each run gets before it is stopped and graded")
     parser.add_argument("--max-usd", type=float, help="Take no more runs once list-price usage of this invocation reaches this")
     parser.add_argument("--portable-python", type=Path)
     parser.add_argument("--live-dataset", type=Path, default=ROOT / ".local/live/grading.jsonl",
