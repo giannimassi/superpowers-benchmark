@@ -1,6 +1,6 @@
 # Superpowers benchmark
 
-> **Branch `claude-rerun`: the same benchmark on Claude Code.** One pass over the 42 issues with Claude Code 2.1.347 and Claude Fable 5.2 in place of Codex, with the prompts and graders unchanged. The scores are in `data/claude/scores.csv` (first attempts only: `data/claude/scores-first-attempts.csv`), and the runner is `scripts/run-claude.py` with its egress proxy in `runner/proxy/`. Write-up: <https://frictional.work/posts/superpowers-on-claude-code/>
+> **Branch `claude-rerun`: the same benchmark on Claude Code.** One pass over the 42 issues with Claude Code 2.1.347 and Claude Fable 5.2 in place of Codex, with the prompts and graders unchanged. The scores are in `data/claude/scores.csv` (first attempts only: `data/claude/scores-first-attempts.csv`). One score differs from the grader's raw verdict: `tv-labs__lua-285` with Superpowers counts as solved, because every required test that ran passed and the log parser missed the line of a test that is excluded in both arms after a compiler warning was printed onto it. The runner is `scripts/run-claude.py` with its egress proxy in `runner/proxy/`. Write-up: <https://frictional.work/posts/superpowers-on-claude-code/>
 >
 > ```sh
 > python3 scripts/pairs.py --model claude-fable-5-2 --draw original data/claude/scores.csv

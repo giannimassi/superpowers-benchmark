@@ -49,7 +49,7 @@ class ReportTest(unittest.TestCase):
         finally:
             summarize.MODELS, summarize.BENCHMARKS = models, benchmarks
         self.assertEqual(len(runs), 84)
-        for rate in ("73.8%", "69.0%"):
+        for rate in ("73.8%", "71.4%"):
             with self.subTest(rate):
                 self.assertIn(f"{rate} solved", page)
 
