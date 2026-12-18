@@ -1,5 +1,12 @@
 # Superpowers benchmark
 
+> **Branch `claude-rerun`: the same benchmark on Claude Code.** One pass over the 42 issues with Claude Code 2.1.347 and Claude Fable 5.2 in place of Codex, with the prompts and graders unchanged. The scores are in `data/claude/scores.csv` (first attempts only: `data/claude/scores-first-attempts.csv`), and the runner is `scripts/run-claude.py` with its egress proxy in `runner/proxy/`. Write-up: <https://frictional.work/posts/superpowers-on-claude-code/>
+>
+> ```sh
+> python3 scripts/pairs.py --model claude-fable-5-2 --draw original data/claude/scores.csv
+> python3 scripts/report.py --model "claude-fable-5-2=Claude Fable 5.2" --draw original data/claude/scores.csv report.html
+> ```
+
 This benchmark compares plain Codex with Codex explicitly prompted to follow Superpowers v7.0.2 after requirements are settled. The Superpowers workflow keeps a written design, inline execution, and required test-first development. The archive covers 42 coding tasks from Longtail-SWE and SWE-bench-Live, with 432 scored runs across GPT-6.2 Sol, GPT-6.1 Terra, and GPT-6 Luna.
 
 ## Inspect the results
