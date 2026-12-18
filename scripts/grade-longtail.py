@@ -41,7 +41,7 @@ def patch_paths(path):
     return sorted({name.split("\t", 1)[0] for name in headers})
 
 
-def grade(task, fixtures, patch, output, portable_python):
+def grade(task, fixtures, patch, output, portable_python, also_exclude=()):
     if task["needs_portable_python"] and (portable_python is None or not (portable_python / "bin/python3").is_file()):
         raise ValueError("This task requires the pinned standalone Python runtime")
     for file in LONGTAIL_GRADER_FILES:
@@ -64,7 +64,7 @@ def grade(task, fixtures, patch, output, portable_python):
         candidate = scratch / "candidate.patch"
         shutil.copyfile(patch, candidate)
         candidate.chmod(0o644)
-        excludes = [*EXCLUDES, *patch_paths(tests / "test.patch")]
+        excludes = [*EXCLUDES, *also_exclude, *patch_paths(tests / "test.patch")]
         if task["language"] == "Swift":
             excludes.extend(TASKS["longtail-swe"]["additional_swift_test_exclusions"])
         rules = [*(f"--exclude={p}" for p in excludes), "--include=*"]
@@ -97,9 +97,11 @@ if __name__ == "__main__":
     parser.add_argument("patch", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--portable-python", type=Path)
+    parser.add_argument("--also-exclude", action="append", default=[], metavar="PATH",
+                        help="Leave this path out of the candidate patch as well, e.g. a build file line that lists an excluded test file")
     args = parser.parse_args()
     task = find_task("longtail-swe", args.task)
     if task is None:
         parser.error("Task is absent from the frozen roster")
     print(grade(task, args.fixtures.resolve(), args.patch.resolve(), args.output.resolve(),
-                args.portable_python.resolve() if args.portable_python else None))
+                args.portable_python.resolve() if args.portable_python else None, args.also_exclude))
