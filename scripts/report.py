@@ -25,9 +25,17 @@ th:first-child,td:first-child{text-align:left}details{margin:6px 0}summary{curso
 """
 
 
-def load(path, models):
+def only_draws(draws):
+    """Keep only these passes over the issues, for a study that ran each issue once."""
+    summarize.BENCHMARKS = {suite: tuple(draw for draw in kept if draw in draws)
+                            for suite, kept in summarize.BENCHMARKS.items()}
+
+
+def load(path, models, draws=None):
     """Read a score table with the published columns, for any model list. Every cell has to be present."""
-    tasks, _ = summarize.load_data()
+    tasks, _ = summarize.load_data()  # checks the published table against the full design, so narrow after it
+    if draws:
+        only_draws(draws)
     expected = {(suite, task, model, draw, arm)
                 for suite, draws in summarize.BENCHMARKS.items() for task in tasks[suite]
                 for model in models for draw in draws for arm in summarize.ARMS}
@@ -35,7 +43,7 @@ def load(path, models):
     with path.open(newline="") as file:
         for row in csv.DictReader(file):
             key = tuple(row[field] for field in ("benchmark", "task_id", "model", "draw", "workflow"))
-            if row["model"] not in models:
+            if row["model"] not in models or (draws and row["draw"] not in draws):
                 continue
             if key not in expected or key in runs:
                 raise ValueError(f"Unexpected or duplicate cell {key}")
@@ -203,11 +211,13 @@ if __name__ == "__main__":
     parser.add_argument("scores", type=Path, help="Score table with the published columns")
     parser.add_argument("output", type=Path, help="HTML file to write")
     parser.add_argument("--model", action="append", required=True, metavar="ID=LABEL", help="Repeat per model, in chart order")
+    parser.add_argument("--draw", action="append", choices=("original", "repeat"),
+                        help="Only these passes over the issues; default is both passes of the original design")
     parser.add_argument("--title", default="Superpowers benchmark")
     parser.add_argument("--note", default="")
     parser.add_argument("--cost-unit", default="US dollars")
     args = parser.parse_args()
     names = dict(item.split("=", 1) if "=" in item else (item, item) for item in args.model)
-    roster, cells = load(args.scores.resolve(), list(names))
+    roster, cells = load(args.scores.resolve(), list(names), args.draw)
     args.output.write_text(render(args.title, args.note, roster, cells, list(names), names, args.cost_unit))
     print(args.output)

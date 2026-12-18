@@ -41,6 +41,26 @@ class ReportTest(unittest.TestCase):
                 self.assertIn(f"{rate} solved", page)
         self.assertEqual(page.count("<svg"), 3)
 
+    def test_single_pass_renders_from_the_original_draw(self):
+        models, benchmarks = summarize.MODELS, summarize.BENCHMARKS
+        try:
+            tasks, runs = report.load(ROOT / "data/claude/scores.csv", ["claude-fable-5-2"], ["original"])
+            page = report.render("t", "n", tasks, runs, ["claude-fable-5-2"], {"claude-fable-5-2": "Fable 5.2"}, "US dollars")
+        finally:
+            summarize.MODELS, summarize.BENCHMARKS = models, benchmarks
+        self.assertEqual(len(runs), 84)
+        for rate in ("73.8%", "69.0%"):
+            with self.subTest(rate):
+                self.assertIn(f"{rate} solved", page)
+
+    def test_single_pass_of_the_published_scores_skips_the_repeat_rows(self):
+        models, benchmarks = summarize.MODELS, summarize.BENCHMARKS
+        try:
+            _, runs = report.load(ROOT / "data/scores.csv", list(MODELS), ["original"])
+        finally:
+            summarize.MODELS, summarize.BENCHMARKS = models, benchmarks
+        self.assertEqual(len(runs), 42 * len(MODELS) * 2)
+
     def test_missing_cells_are_rejected(self):
         with self.assertRaises(ValueError):
             report.load(ROOT / "data/scores.csv", ["claude-fable-5-2"])
