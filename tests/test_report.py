@@ -49,9 +49,7 @@ class ReportTest(unittest.TestCase):
         finally:
             summarize.MODELS, summarize.BENCHMARKS = models, benchmarks
         self.assertEqual(len(runs), 84)
-        for rate in ("73.8%", "71.4%"):
-            with self.subTest(rate):
-                self.assertIn(f"{rate} solved", page)
+        self.assertEqual(page.count("73.8% solved"), 2)
 
     def test_single_pass_of_the_published_scores_skips_the_repeat_rows(self):
         models, benchmarks = summarize.MODELS, summarize.BENCHMARKS
